@@ -108,7 +108,7 @@
     }
 
     /* ==========================================================================
-       3. CIELO ESTRELLADO Y ESCENARIO PRINCIPAL 16:9
+       3. CIELO ESTRELLADO Y ESCENARIO PRINCIPAL
        ========================================================================== */
     #skyCanvas {
       position: fixed;
@@ -285,9 +285,9 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
     }
 
-    /* Título de El Camino de Belén notablemente más grande, imponente y luminoso */
+    /* Título de El Camino de Belén grande, imponente y luminoso */
     .title-3d {
-      font-size: clamp(3.1rem, 7.6vw, 6.2rem);
+      font-size: clamp(3rem, 7.6vw, 6.2rem);
       font-weight: 900;
       line-height: 1.03;
       letter-spacing: -0.028em;
@@ -416,6 +416,7 @@
 
     .journey-scene {
       position: relative;
+      z-index: 2;
       flex: 1;
       width: 100%;
       height: 100%;
@@ -423,6 +424,7 @@
     }
 
     .journey-backdrop-svg,
+    .journey-backdrop-mobile,
     .journey-path-svg {
       position: absolute;
       inset: 0;
@@ -432,6 +434,7 @@
     }
 
     .journey-backdrop-svg { z-index: 1; }
+    .journey-backdrop-mobile { display: none; z-index: 1; }
     .journey-path-svg { z-index: 3; }
 
     .road-shadow {
@@ -652,30 +655,59 @@
 
     .station-meta {
       text-align: center;
-      background: rgba(9, 16, 40, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-bottom: 2.5px solid var(--node-c1);
-      padding: 5px 12px;
-      border-radius: 13px;
-      backdrop-filter: blur(8px);
-      max-width: 176px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.46);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(145deg, rgba(11, 20, 52, 0.94), rgba(16, 28, 68, 0.88));
+      border: 1.5px solid var(--node-c1);
+      border-bottom-width: 3px;
+      padding: 7px 14px 8px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      max-width: 196px;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.54),
+        0 0 18px var(--node-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: var(--transition-smooth);
+    }
+    .station-node:hover .station-meta {
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.62),
+        0 0 28px var(--node-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
     .station-date {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--node-c1), #fff7cc);
+      color: #1a1002;
+      font-size: 0.64rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--node-c1);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
     }
     .station-name {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--warm-white);
-      line-height: 1.22;
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
       white-space: normal;
+      background: linear-gradient(180deg, #ffffff 18%, var(--node-c1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85))
+        drop-shadow(0 0 12px var(--node-glow));
+    }
+    .station-node.is-pesebre .station-name {
+      font-size: 1.04rem;
     }
 
     /* ==========================================================================
@@ -694,6 +726,16 @@
       flex-direction: column;
       min-height: 0;
       overflow: hidden;
+    }
+
+    .station-scroll-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
     }
 
     /* ---- CABECERA VISUAL DE ANCHO COMPLETO: TÍTULO GRANDE Y CITA BÍBLICA ---- */
@@ -855,9 +897,9 @@
       gap: 6px;
     }
 
-    /* Título de cada día mucho más grande, protagonista y con gran impacto visual */
+    /* Título de cada día grande, protagonista y con gran impacto visual */
     .station-heading {
-      font-size: clamp(2.15rem, 4.1vw, 3.45rem);
+      font-size: clamp(2.1rem, 4.1vw, 3.45rem);
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -0.025em;
@@ -905,12 +947,10 @@
     /* ---- CUERPO ORDENADO EN DOS COLUMNAS VISIBLES DE UN VISTAZO ---- */
     .station-body-grid {
       flex: 1;
-      min-height: 0;
       display: grid;
       grid-template-columns: 49% 51%;
       gap: 18px;
-      padding: 18px 28px 14px;
-      overflow-y: auto;
+      padding: 18px 28px 20px;
       background:
         radial-gradient(circle at 92% 10%, var(--st-surface), transparent 42%),
         radial-gradient(circle at 8% 92%, rgba(247, 199, 79, 0.08), transparent 44%);
@@ -1174,7 +1214,75 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
     }
 
-    /* 3. GESTO DEL DÍA: TALLER CREATIVO INTERACTIVO (COLUMNA DERECHA) */
+    /* Espacio interactivo para responder la pregunta del día */
+    .question-answer-wrap {
+      position: relative;
+      z-index: 2;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .question-answer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .question-answer-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+    }
+
+    .question-saved-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.55);
+      color: #d1fae5;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .question-saved-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .question-answer-input {
+      width: 100%;
+      min-height: 86px;
+      resize: vertical;
+      background: rgba(7, 13, 34, 0.56);
+      border: 1.5px solid rgba(255, 243, 184, 0.42);
+      border-radius: 16px;
+      color: #ffffff;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      line-height: 1.52;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .question-answer-input:focus {
+      outline: none;
+      border-color: #fff3b8;
+      background: rgba(7, 13, 34, 0.8);
+      box-shadow: 0 0 0 3px rgba(255, 243, 184, 0.22);
+    }
+
+    .question-answer-input::placeholder {
+      color: rgba(255, 249, 235, 0.66);
+    }
+
+    /* 3. GESTO DEL DÍA: TALLER CREATIVO INTERACTIVO */
     .gesture-atelier {
       position: relative;
       flex: 1;
@@ -1188,7 +1296,6 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      overflow-y: auto;
     }
 
     .gesture-atelier-head {
@@ -1246,7 +1353,7 @@
       border-radius: 15px;
       color: var(--warm-white);
       padding: 11px 14px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       line-height: 1.5;
       transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
     }
@@ -1264,7 +1371,6 @@
       color: rgba(198, 212, 240, 0.56);
     }
 
-    /* Día 1 y 9: Carta / Compromiso con sello */
     .letter-parchment {
       position: relative;
       padding: 14px 16px;
@@ -1286,7 +1392,6 @@
       box-shadow: 0 4px 14px rgba(225, 29, 72, 0.38);
     }
 
-    /* Día 2: Puente visual de temor a confianza */
     .trust-bridge {
       display: flex;
       flex-direction: column;
@@ -1318,7 +1423,6 @@
       box-shadow: 0 0 16px var(--st-glow);
     }
 
-    /* Día 3 y Día 6: Chips táctiles coloridos */
     .chips-grid {
       display: flex;
       flex-wrap: wrap;
@@ -1353,7 +1457,6 @@
       box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
     }
 
-    /* Día 4: Tres estrellas del Magníficat */
     .gratitude-stack {
       display: flex;
       flex-direction: column;
@@ -1386,7 +1489,6 @@
       transform: scale(1.08) rotate(-6deg);
     }
 
-    /* Día 7: Postal festiva de esperanza */
     .hope-postcard {
       padding: 14px 16px;
       border-radius: 18px;
@@ -1397,7 +1499,6 @@
       gap: 10px;
     }
 
-    /* Día 8: Contemplación luminosa con imagen del pesebre */
     .contemplation-widget {
       display: flex;
       align-items: center;
@@ -1568,12 +1669,13 @@
       box-shadow: 0 12px 28px rgba(247, 199, 79, 0.6);
     }
 
-    /* Barra inferior limpia de navegación y cierre del día */
+    /* Barra inferior fija de navegación y cierre del día */
     .station-actions-bar {
       flex-shrink: 0;
       padding: 12px 28px 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(7, 13, 34, 0.65);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 13, 34, 0.92);
+      backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1879,12 +1981,21 @@
         box-shadow: none;
       }
 
+      /* Fondo ilustrado exclusivo en formato vertical para celular */
+      .journey-backdrop-svg {
+        display: none;
+      }
+
+      .journey-backdrop-mobile {
+        display: block;
+      }
+
       /* Mapa vertical fluido y táctil en celular */
       .journey-scene {
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         overscroll-behavior-y: contain;
-        padding: calc(18px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
+        padding: calc(78px + env(safe-area-inset-top)) 14px calc(135px + env(safe-area-inset-bottom));
       }
 
       .journey-path-svg {
@@ -1923,16 +2034,19 @@
         left: auto !important;
         top: auto !important;
         transform: none !important;
-        width: 92%;
+        width: 94%;
         flex-direction: row;
         justify-content: flex-start;
         gap: 14px;
-        background: rgba(11, 20, 50, 0.92);
-        border: 1.5px solid var(--node-c1);
-        border-radius: 22px;
-        padding: 12px 15px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px var(--node-glow);
+        background: linear-gradient(135deg, rgba(13, 24, 62, 0.92), rgba(9, 17, 44, 0.86));
+        border: 1.8px solid var(--node-c1);
+        border-radius: 24px;
+        padding: 14px 16px;
+        backdrop-filter: blur(12px);
+        box-shadow:
+          0 12px 28px rgba(0, 0, 0, 0.5),
+          0 0 22px var(--node-glow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       .station-node:nth-child(odd) {
@@ -1946,10 +2060,9 @@
 
       .station-node.is-pesebre {
         align-self: center;
-        width: 98%;
+        width: 96%;
         justify-content: center;
-        background: linear-gradient(135deg, rgba(124, 45, 18, 0.92), rgba(20, 32, 74, 0.95));
-        padding: 14px 16px;
+        background: linear-gradient(135deg, rgba(138, 60, 14, 0.92), rgba(20, 32, 74, 0.94));
       }
 
       .station-node::before {
@@ -1959,60 +2072,48 @@
       .station-node:hover {
         transform: translateY(-2px) !important;
       }
-      .station-node:active {
-        transform: scale(0.98) !important;
-      }
 
       .station-meta {
         background: transparent;
         border: none;
         box-shadow: none;
+        backdrop-filter: none;
         max-width: none;
+        align-items: flex-start;
         text-align: left;
+        gap: 6px;
         padding: 2px 4px;
         flex: 1;
       }
       .station-node:nth-child(even) .station-meta {
+        align-items: flex-end;
         text-align: right;
       }
       .station-node.is-pesebre .station-meta {
+        align-items: flex-start;
         text-align: left;
       }
       .station-date {
-        font-size: 0.72rem;
-        margin-bottom: 2px;
+        font-size: 0.7rem;
+        padding: 3px 11px;
       }
       .station-name {
         white-space: normal;
-        font-size: 0.96rem;
-        line-height: 1.24;
+        font-size: 1.16rem;
+        font-weight: 800;
+        line-height: 1.18;
+      }
+      .station-node.is-pesebre .station-name {
+        font-size: 1.28rem;
       }
 
-      /* Vista del día optimizada para lectura fluida en celular */
-      .station-shell {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        overflow: hidden;
-      }
-
-      .station-scroll-area {
-        flex: 1;
-        min-height: 0;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-y: contain;
-        display: flex;
-        flex-direction: column;
-      }
-
+      /* Vista de cada día optimizada para lectura vertical en celular */
       .station-hero-banner {
         padding: calc(14px + env(safe-area-inset-top)) 16px 18px;
         gap: 12px;
       }
 
       .station-hero-main {
-        align-items: center;
         gap: 14px;
       }
 
@@ -2026,30 +2127,26 @@
         height: 46px;
       }
 
+      .station-heading {
+        font-size: clamp(1.78rem, 6.8vw, 2.5rem);
+      }
+
       .scripture-inline-banner {
         width: 100%;
         padding: 10px 14px;
-        margin-top: 2px;
       }
 
       .station-body-grid {
-        flex: none;
         grid-template-columns: 1fr;
-        overflow-y: visible;
-        padding: 16px 14px 22px;
-        gap: 14px;
-      }
-
-      .station-col-left,
-      .station-col-right {
+        padding: 16px 14px 24px;
         gap: 14px;
       }
 
       .story-reflection-wrap,
       .heart-spotlight,
       .gesture-atelier {
-        padding: 16px 16px;
-        border-radius: 22px;
+        padding: 16px;
+        border-radius: 20px;
       }
 
       .reflection-text {
@@ -2059,21 +2156,16 @@
 
       .question-text {
         font-size: 1.08rem;
-        line-height: 1.42;
       }
 
       .gesture-desc {
         font-size: 0.96rem;
-        line-height: 1.46;
       }
 
-      .gesture-atelier {
-        overflow-y: visible;
-      }
-
-      /* Evita el zoom automático en iOS y facilita escribir en celular */
+      /* Evitar zoom automático en iOS/Android al escribir */
       .advent-input,
-      .advent-textarea {
+      .advent-textarea,
+      .question-answer-input {
         font-size: 16px;
         padding: 12px 14px;
       }
@@ -2081,64 +2173,44 @@
       .choice-chip {
         padding: 10px 14px;
         font-size: 0.86rem;
-        min-height: 42px;
       }
 
-      /* Día 8: imagen del pesebre grande y panorámica para contemplar en celular */
+      /* Día 8: pesebre en formato panorámico claro para contemplar en celular */
       .contemplation-widget {
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
-        padding: 14px;
+        gap: 12px;
       }
 
       .pesebre-mini-frame {
         width: 100%;
-        height: 146px;
-        border-radius: 16px;
+        height: 155px;
       }
 
       .contemplation-controls-row {
         width: 100%;
-        justify-content: flex-start;
       }
 
-      /* Tarjeta de invitación a la Novena en celular */
       .novena-invite-card {
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
         padding: 16px;
-      }
-
-      .novena-invite-left {
-        align-items: flex-start;
-      }
-
-      .novena-title {
-        font-size: 1.04rem;
-      }
-
-      .novena-desc {
-        font-size: 0.9rem;
+        gap: 14px;
       }
 
       .btn-novena-link {
         width: 100%;
-        min-height: 48px;
-        font-size: 0.94rem;
-        padding: 12px 18px;
+        padding: 13px 18px;
+        font-size: 0.92rem;
       }
 
-      /* Barra fija inferior en la zona cómoda del pulgar */
+      .btn-mobile-full {
+        width: 100%;
+      }
+
+      /* Barra inferior cómoda en la zona del pulgar */
       .station-actions-bar {
-        position: relative;
-        z-index: 12;
-        padding: 11px 14px calc(12px + env(safe-area-inset-bottom));
-        background: rgba(8, 15, 38, 0.95);
-        backdrop-filter: blur(14px);
-        border-top: 1px solid rgba(255, 255, 255, 0.16);
-        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+        padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
         flex-direction: column-reverse;
         align-items: stretch;
         gap: 8px;
@@ -2146,9 +2218,8 @@
 
       .btn-complete-day {
         width: 100%;
-        min-height: 48px;
-        font-size: 0.95rem;
-        padding: 12px 18px;
+        padding: 13px 18px;
+        font-size: 0.94rem;
       }
 
       .station-nav-group {
@@ -2158,164 +2229,100 @@
       }
 
       .station-nav-group .btn-glass {
-        min-height: 42px;
         width: 100%;
-        font-size: 0.84rem;
-      }
-
-      .btn-mobile-full {
-        width: 100%;
-        min-height: 44px;
+        padding: 10px 12px;
+        font-size: 0.82rem;
       }
 
       .toast-container {
-        bottom: calc(124px + env(safe-area-inset-bottom));
+        bottom: calc(128px + env(safe-area-inset-bottom));
       }
     }
 
     @media (max-width: 560px) {
       #welcomeView {
-        padding: calc(14px + env(safe-area-inset-top)) 18px 0;
+        padding: calc(16px + env(safe-area-inset-top)) 18px 0;
       }
+
       .welcome-ornaments .left-2,
       .welcome-ornaments .right-2 {
         display: none;
       }
+
       .welcome-center {
-        padding-bottom: 112px;
+        padding-bottom: 100px;
       }
+
+      .bethlehem-star-wrapper {
+        width: 96px;
+        height: 96px;
+      }
+
+      .star-svg {
+        width: 86px;
+        height: 86px;
+      }
+
       .title-3d {
-        font-size: clamp(2.85rem, 12.2vw, 3.85rem);
-        margin-bottom: 10px;
+        font-size: clamp(2.65rem, 11.5vw, 3.6rem);
       }
+
       .welcome-subtitle {
         font-size: 0.96rem;
         margin-bottom: 20px;
       }
-      .bethlehem-star-wrapper {
-        width: 88px;
-        height: 88px;
-        margin-bottom: 2px;
-      }
-      .star-svg {
-        width: 80px;
-        height: 80px;
-      }
-      .welcome-landscape {
-        height: 30%;
-        min-height: 138px;
-      }
+
       .btn-primary-gold {
         width: 100%;
         max-width: 320px;
-        min-height: 52px;
-        padding: 14px 24px;
+        padding: 15px 24px;
         font-size: 1rem;
       }
 
       .station-node {
         width: 96%;
-        padding: 11px 13px;
       }
+
       .station-orb {
-        width: 62px;
-        height: 62px;
+        width: 64px;
+        height: 64px;
         flex-shrink: 0;
       }
+
       .station-node.is-pesebre .station-orb {
-        width: 70px;
-        height: 70px;
-      }
-      .station-orb svg {
-        width: 42px;
-        height: 42px;
+        width: 72px;
+        height: 72px;
       }
 
-      .station-hero-topbar {
-        gap: 8px;
-      }
-      .btn-back-map {
-        padding: 7px 12px;
-        font-size: 0.78rem;
-        min-height: 36px;
-      }
-      .day-ribbon-pill {
-        padding: 6px 12px;
-        font-size: 0.74rem;
-      }
-
-      .station-hero-emblem {
-        width: 58px;
-        height: 58px;
-        border-radius: 18px;
-      }
-      .station-hero-emblem svg {
-        width: 40px;
-        height: 40px;
-      }
-      .station-heading {
-        font-size: clamp(1.85rem, 7.8vw, 2.45rem);
-        line-height: 1.08;
-      }
-      .scripture-quote {
-        font-size: 0.96rem;
-      }
-
-      /* Cápsula de audio cómoda y limpia en pantallas estrechas */
       .audio-reflection-capsule {
         padding: 10px 12px;
-        border-radius: 20px;
         gap: 10px;
+        border-radius: 18px;
       }
-      .btn-audio-play {
-        width: 44px;
-        height: 44px;
-      }
-      .btn-audio-reset {
-        width: 36px;
-        height: 36px;
-      }
-      .audio-reflection-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1px;
-      }
+
       .audio-wave {
         display: none;
       }
 
-      /* Gran final adaptado a pantalla de celular */
-      #finaleView {
-        padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      .audio-reflection-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
       }
+
       .nativity-stage {
-        height: 185px;
+        height: 195px;
       }
-      .finale-message {
-        padding: 14px 16px;
-        font-size: 0.96rem;
-      }
+
       .finale-actions {
         width: 100%;
         flex-direction: column;
       }
+
       .finale-actions .btn-primary-gold,
       .finale-actions .btn-glass {
         width: 100%;
-        max-width: none;
-        min-height: 48px;
-      }
-    }
-
-    @media (max-width: 375px) {
-      .station-hero-main {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .contemplation-controls-row {
-        flex-direction: column;
-        text-align: center;
+        max-width: 340px;
       }
     }
   </style>
@@ -2324,16 +2331,16 @@
   <!-- Cielo nocturno interactivo con estrellas y destellos dorados -->
   <canvas id="skyCanvas" aria-hidden="true"></canvas>
 
-  <!-- Escenario principal 16:9 (desktop) / adaptativo (móvil) -->
+  <!-- Escenario principal adaptativo -->
   <main class="app-stage" id="appStage">
-    <!-- Destello de transición de la Estrella de Belén -->
+    <!-- Destello dorado de transición -->
     <div class="light-burst-overlay" id="lightBurst" aria-hidden="true"></div>
 
     <!-- ======================================================================
-         VISTA 1: PANTALLA DE BIENVENIDA CON TÍTULO GRANDE Y LUMINOSO
+         VISTA 1: PANTALLA DE BIENVENIDA CON TÍTULO GRANDE
          ====================================================================== -->
     <section class="view active" id="welcomeView" aria-label="Bienvenida a El Camino de Belén">
-      <!-- Adornos navideños colgantes decorativos -->
+      <!-- Adornos navideños colgantes -->
       <div class="welcome-ornaments" aria-hidden="true">
         <div class="ornament-hang left-1">
           <div class="ornament-string" style="height: 68px;"></div>
@@ -2423,7 +2430,7 @@
         </button>
       </div>
 
-      <!-- Paisaje nocturno colorido de Belén con camino, Reyes Magos, pastores y pesebre -->
+      <!-- Paisaje nocturno colorido de Belén -->
       <div class="welcome-landscape" aria-hidden="true">
         <svg viewBox="0 0 1440 340" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -2556,8 +2563,178 @@
          VISTA 2: CAMINO INTERACTIVO DE LAS 9 ESTACIONES (SIN BANNER INFERIOR)
          ====================================================================== -->
     <section class="view" id="journeyView" aria-label="Camino interactivo hacia Belén">
+      <!-- Escenario vertical dedicado para celular: Estrella, Reyes Magos, Belén y Pesebre sin recortes -->
+      <svg class="journey-backdrop-mobile" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="mobSkyGlow" cx="50%" cy="8%" r="48%">
+            <stop offset="0%" stop-color="#fff5c2" stop-opacity="0.65" />
+            <stop offset="32%" stop-color="#f59e0b" stop-opacity="0.24" />
+            <stop offset="68%" stop-color="#7c3aed" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#0b1438" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="mobStarBeam" x1="50%" y1="0%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#fff3be" stop-opacity="0.34" />
+            <stop offset="45%" stop-color="#f7c74f" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#f7c74f" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="mobAurora" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="30%" stop-color="#a855f7" stop-opacity="0.24" />
+            <stop offset="65%" stop-color="#2dd4bf" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#fde047" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="mobTownGlow" cx="50%" cy="84%" r="44%">
+            <stop offset="0%" stop-color="#ffe68c" stop-opacity="0.58" />
+            <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#0a1433" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="mobHillFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2e3b82" />
+            <stop offset="100%" stop-color="#13204f" />
+          </linearGradient>
+          <linearGradient id="mobHillMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e446b" />
+            <stop offset="100%" stop-color="#0c1c3e" />
+          </linearGradient>
+          <linearGradient id="mobHillNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#15474d" />
+            <stop offset="100%" stop-color="#071226" />
+          </linearGradient>
+          <linearGradient id="mobStableWood" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c97d34" />
+            <stop offset="100%" stop-color="#5c3312" />
+          </linearGradient>
+        </defs>
+
+        <!-- Resplandor celestial superior y aurora navideña -->
+        <rect width="430" height="900" fill="url(#mobSkyGlow)" />
+        <path d="M-30 165 Q 130 95, 250 185 T 460 140 L 460 250 Q 300 295, 180 225 T -30 270 Z" fill="url(#mobAurora)" />
+        <path d="M-30 435 Q 150 375, 290 450 T 460 400 L 460 510 Q 280 540, 140 480 T -30 520 Z" fill="url(#mobAurora)" opacity="0.65" />
+
+        <!-- Haz de luz descendente desde la Estrella de Belén -->
+        <polygon points="215,52 95,785 335,785" fill="url(#mobStarBeam)" />
+
+        <!-- Luna creciente cálida -->
+        <g transform="translate(56, 60)" opacity="0.9">
+          <circle cx="0" cy="0" r="18" fill="#fff2b8" />
+          <circle cx="8" cy="-5" r="15.5" fill="#131f4a" />
+        </g>
+
+        <!-- Estrellas brillantes -->
+        <g fill="#ffe9a6" opacity="0.82">
+          <circle cx="118" cy="42" r="2" />
+          <circle cx="318" cy="48" r="2.2" />
+          <circle cx="378" cy="96" r="1.8" />
+          <circle cx="48" cy="148" r="2.2" />
+          <circle cx="362" cy="218" r="2" />
+          <circle cx="72" cy="296" r="1.8" />
+          <circle cx="384" cy="356" r="2.2" />
+          <circle cx="42" cy="432" r="2" />
+          <circle cx="368" cy="488" r="2" />
+        </g>
+
+        <!-- Gran Estrella de Belén coronando la parte superior del camino -->
+        <g transform="translate(215, 50)">
+          <circle cx="0" cy="0" r="34" fill="#fde047" opacity="0.22" />
+          <path d="M0 -28 L5.5 -5.5 L28 0 L5.5 5.5 L0 28 L-5.5 5.5 L-28 0 L-5.5 -5.5 Z" fill="#fff4c4" />
+          <circle cx="0" cy="0" r="5.5" fill="#ffffff" />
+        </g>
+
+        <!-- Faroles luminosos suaves -->
+        <g>
+          <circle cx="26" cy="250" r="14" fill="#fde047" opacity="0.16" />
+          <circle cx="26" cy="250" r="3" fill="#fff4c4" />
+          <circle cx="404" cy="312" r="14" fill="#fb923c" opacity="0.18" />
+          <circle cx="404" cy="312" r="3" fill="#fff4c4" />
+          <circle cx="28" cy="520" r="15" fill="#38bdf8" opacity="0.18" />
+          <circle cx="28" cy="520" r="3" fill="#e0f2fe" />
+          <circle cx="402" cy="590" r="16" fill="#fde047" opacity="0.2" />
+          <circle cx="402" cy="590" r="3.2" fill="#fff4c4" />
+        </g>
+
+        <!-- Resplandor cálido de la ciudad y el Pesebre de Belén -->
+        <ellipse cx="215" cy="765" rx="220" ry="135" fill="url(#mobTownGlow)" />
+
+        <!-- Colinas lejanas de Judea -->
+        <path d="M0 645 Q 110 585, 220 622 T 430 605 L 430 900 L 0 900 Z" fill="url(#mobHillFar)" />
+
+        <!-- Caravana de los Reyes Magos -->
+        <g fill="#101c46" opacity="0.88" transform="translate(274, 594) scale(0.56)">
+          <path d="M0 36 L6 24 Q14 14 22 22 Q28 16 36 24 L42 36 L38 36 L34 27 L12 27 L7 36 Z" />
+          <circle cx="19" cy="12" r="4" />
+          <g transform="translate(52, 6)">
+            <path d="M0 36 L6 24 Q14 14 22 22 Q28 16 36 24 L42 36 L38 36 L34 27 L12 27 L7 36 Z" />
+            <circle cx="19" cy="12" r="4" />
+          </g>
+          <g transform="translate(104, 12)">
+            <path d="M0 36 L6 24 Q14 14 22 22 Q28 16 36 24 L42 36 L38 36 L34 27 L12 27 L7 36 Z" />
+            <circle cx="19" cy="12" r="4" />
+          </g>
+        </g>
+
+        <!-- Pueblito iluminado de Belén -->
+        <g transform="translate(22, 628)" opacity="0.92">
+          <rect x="0" y="34" width="38" height="44" rx="3" fill="#182b5e" />
+          <path d="M4 34 Q 19 12, 34 34 Z" fill="#324d94" />
+          <rect x="44" y="22" width="48" height="56" rx="3" fill="#182b5e" />
+          <path d="M50 22 Q 68 0, 86 22 Z" fill="#465da8" />
+          <rect x="14" y="46" width="6" height="9" rx="3" fill="#fde047" />
+          <rect x="57" y="38" width="6" height="9" rx="3" fill="#fde047" />
+          <rect x="72" y="38" width="6" height="9" rx="3" fill="#fb923c" />
+        </g>
+        <g transform="translate(316, 632)" opacity="0.92">
+          <rect x="0" y="24" width="46" height="54" rx="3" fill="#182b5e" />
+          <path d="M6 24 Q 23 2, 40 24 Z" fill="#465da8" />
+          <rect x="52" y="36" width="38" height="42" rx="3" fill="#182b5e" />
+          <path d="M56 36 Q 71 16, 86 36 Z" fill="#324d94" />
+          <rect x="14" y="40" width="6" height="9" rx="3" fill="#fde047" />
+          <rect x="28" y="40" width="6" height="9" rx="3" fill="#fde047" />
+          <rect x="67" y="48" width="6" height="8" rx="3" fill="#fb923c" />
+        </g>
+
+        <!-- Colina intermedia -->
+        <path d="M0 726 Q 130 682, 245 712 T 430 698 L 430 900 L 0 900 Z" fill="url(#mobHillMid)" />
+
+        <!-- Pesebre iluminado centrado al pie del camino -->
+        <g transform="translate(132, 686)">
+          <ellipse cx="83" cy="82" rx="76" ry="34" fill="#ffe68c" opacity="0.34" />
+          <path d="M8 46 L83 4 L158 46 L146 54 L83 18 L20 54 Z" fill="url(#mobStableWood)" />
+          <rect x="26" y="48" width="9" height="56" rx="2" fill="#6b3e19" />
+          <rect x="131" y="48" width="9" height="56" rx="2" fill="#6b3e19" />
+          <circle cx="30.5" cy="58" r="4" fill="#fff0a6" />
+          <circle cx="135.5" cy="58" r="4" fill="#fff0a6" />
+          <path d="M46 102 C46 78, 52 64, 60 64 C68 64, 73 78, 73 102 Z" fill="#7c4724" opacity="0.9" />
+          <circle cx="59.5" cy="56" r="6.5" fill="#f3cfa8" />
+          <path d="M93 102 C93 80, 99 66, 107 66 C115 66, 121 80, 121 102 Z" fill="#2563eb" opacity="0.9" />
+          <circle cx="107" cy="59" r="6" fill="#f6d5b2" />
+          <circle cx="83" cy="88" r="13" fill="#fff4bd" opacity="0.82" />
+          <path d="M74 94 L92 94 L88 103 L78 103 Z" fill="#7c481c" />
+        </g>
+
+        <!-- Colina cercana con pinos iluminados y fogata -->
+        <path d="M0 806 Q 150 770, 290 798 T 430 784 L 430 900 L 0 900 Z" fill="url(#mobHillNear)" />
+
+        <g>
+          <polygon points="18,846 42,770 66,846" fill="#16654e" />
+          <circle cx="42" cy="790" r="2.8" fill="#fde047" />
+          <circle cx="33" cy="814" r="2.8" fill="#fb7185" />
+          <circle cx="51" cy="822" r="2.8" fill="#38bdf8" />
+          <polygon points="362,844 388,764 414,844" fill="#158062" />
+          <circle cx="388" cy="786" r="2.8" fill="#fde047" />
+          <circle cx="378" cy="810" r="2.8" fill="#a855f7" />
+          <circle cx="398" cy="818" r="2.8" fill="#fb7185" />
+        </g>
+
+        <g transform="translate(96, 826)">
+          <ellipse cx="0" cy="10" rx="18" ry="7" fill="#fb923c" opacity="0.32" />
+          <path d="M0 -3 C4 3 4 8 0 11 C-4 8 -4 3 0 -3 Z" fill="#fde047" />
+          <ellipse cx="-22" cy="10" rx="7" ry="4" fill="#fff8eb" opacity="0.86" />
+          <ellipse cx="22" cy="11" rx="7.5" ry="4.2" fill="#fff8eb" opacity="0.86" />
+        </g>
+      </svg>
+
       <div class="journey-scene">
-        <!-- Escenario ilustrado colorido estilo pesebre y camino nocturno hacia Belén -->
+        <!-- Escenario ilustrado panorámico para escritorio -->
         <svg class="journey-backdrop-svg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <radialGradient id="bethlehemBeacon" cx="91%" cy="22%" r="40%">
@@ -2706,7 +2883,7 @@
           </g>
         </svg>
 
-        <!-- Camino de tierra dorada y luz que atraviesa las 9 estaciones hasta el Pesebre -->
+        <!-- Camino de tierra dorada y luz que atraviesa las 9 estaciones en escritorio -->
         <svg class="journey-path-svg" viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="roadSandGrad" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -2851,6 +3028,17 @@
                   <div class="heart-eyebrow">Pregunta</div>
                 </div>
                 <p class="question-text" id="stationQuestion"></p>
+                <div class="question-answer-wrap">
+                  <div class="question-answer-head">
+                    <label class="question-answer-label" for="stationQuestionAnswer">✍️ Tu respuesta</label>
+                    <span class="question-saved-badge" id="questionSavedBadge">✦ Guardada</span>
+                  </div>
+                  <textarea
+                    id="stationQuestionAnswer"
+                    class="question-answer-input"
+                    placeholder="Escribe aquí lo que resuena en tu corazón..."
+                  ></textarea>
+                </div>
               </article>
             </div>
 
@@ -3638,18 +3826,20 @@
           const parsed = JSON.parse(raw);
           return {
             completedDays: Array.isArray(parsed.completedDays) ? parsed.completedDays : [],
-            responses: parsed.responses && typeof parsed.responses === 'object' ? parsed.responses : {}
+            responses: parsed.responses && typeof parsed.responses === 'object' ? parsed.responses : {},
+            questionAnswers: parsed.questionAnswers && typeof parsed.questionAnswers === 'object' ? parsed.questionAnswers : {}
           };
         }
       } catch (_) {}
-      return { completedDays: [], responses: {} };
+      return { completedDays: [], responses: {}, questionAnswers: {} };
     }
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           completedDays: appState.completedDays,
-          responses: appState.responses
+          responses: appState.responses,
+          questionAnswers: appState.questionAnswers
         }));
       } catch (_) {}
     }
@@ -3660,7 +3850,8 @@
       currentView: 'welcomeView',
       activeDayNumber: 1,
       completedDays: persisted.completedDays,
-      responses: persisted.responses
+      responses: persisted.responses,
+      questionAnswers: persisted.questionAnswers
     };
 
     /* ==========================================================================
@@ -3821,6 +4012,7 @@
 
     function showToast(message) {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const toast = document.createElement('div');
       toast.className = 'toast';
       toast.textContent = message;
@@ -3868,7 +4060,6 @@
 
       const completedCount = appState.completedDays.length;
 
-      // Iluminación progresiva del sendero SVG
       const pathLit = document.getElementById('journeyPathLit');
       if (pathLit && typeof pathLit.getTotalLength === 'function') {
         const totalLen = pathLit.getTotalLength();
@@ -3909,7 +4100,7 @@
             <span class="station-badge">${badgeContent}</span>
           </div>
           <div class="station-meta">
-            <span class="station-date">${station.shortDate}</span>
+            <span class="station-date">✦ Día ${station.dayNumber} · ${station.shortDate}</span>
             <span class="station-name">${station.title}</span>
           </div>
         `;
@@ -3977,6 +4168,17 @@
       document.getElementById('stationThemeTag').textContent = station.tag.replace(/^✦\s*/, '');
       document.getElementById('stationReflection').textContent = station.reflection;
       document.getElementById('stationQuestion').textContent = station.question;
+
+      const questionInput = document.getElementById('stationQuestionAnswer');
+      const questionBadge = document.getElementById('questionSavedBadge');
+      if (questionInput) {
+        const savedAnswer = appState.questionAnswers[dayNumber] || '';
+        questionInput.value = savedAnswer;
+        if (questionBadge) {
+          questionBadge.classList.toggle('visible', savedAnswer.trim().length > 0);
+        }
+      }
+
       document.getElementById('gestureIconBadge').textContent = station.gestureIcon;
       document.getElementById('stationGestureDesc').textContent = station.gesture;
 
@@ -3990,12 +4192,8 @@
       nextBtn.disabled = dayNumber >= 9;
 
       updateCompleteButtonUI(dayNumber);
-      const contentEl = document.getElementById('stationContentCol');
-      if (contentEl) contentEl.scrollTop = 0;
       const scrollAreaEl = document.getElementById('stationScrollArea');
       if (scrollAreaEl) scrollAreaEl.scrollTop = 0;
-      const shellEl = document.getElementById('stationShell');
-      if (shellEl) shellEl.scrollTop = 0;
 
       switchView('stationView');
 
@@ -4005,6 +4203,7 @@
 
     function updateCompleteButtonUI(dayNumber) {
       const btn = document.getElementById('completeStationBtn');
+      if (!btn) return;
       const isDone = appState.completedDays.includes(dayNumber);
       btn.classList.toggle('is-done', isDone);
       if (dayNumber === 9) {
@@ -4020,6 +4219,7 @@
 
     function renderStationInteraction(station) {
       const area = document.getElementById('stationInteractiveArea');
+      if (!area) return;
       const saved = appState.responses[station.dayNumber] || {};
       area.innerHTML = '';
 
@@ -4478,13 +4678,11 @@
        10. EVENTOS E INICIALIZACIÓN AL CARGAR LA VENTANA
        ========================================================================== */
     function bindEvents() {
-      // Utilidad segura para enlazar eventos solo si el elemento existe en el DOM
       const onClick = (id, handler) => {
         const el = document.getElementById(id);
         if (el) el.addEventListener('click', handler);
       };
 
-      // Comenzar el camino desde la pantalla de bienvenida
       onClick('startJourneyBtn', (e) => {
         const rect = e.currentTarget.getBoundingClientRect();
         emitSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
@@ -4500,13 +4698,11 @@
         }, 420);
       });
 
-      // Volver al camino desde una estación
       onClick('backToJourneyBtn', () => {
         renderJourneyMap();
         switchView('journeyView');
       });
 
-      // Navegación entre estaciones (Anterior / Siguiente)
       onClick('prevStationBtn', () => {
         if (appState.activeDayNumber > 1) {
           openStation(appState.activeDayNumber - 1);
@@ -4519,10 +4715,21 @@
         }
       });
 
-      // Completar estación
       onClick('completeStationBtn', completeCurrentStation);
 
-      // Reproductor de audio exclusivo de la reflexión diaria
+      const questionInput = document.getElementById('stationQuestionAnswer');
+      if (questionInput) {
+        questionInput.addEventListener('input', (e) => {
+          const val = e.target.value;
+          appState.questionAnswers[appState.activeDayNumber] = val;
+          saveState();
+          const badge = document.getElementById('questionSavedBadge');
+          if (badge) {
+            badge.classList.toggle('visible', val.trim().length > 0);
+          }
+        });
+      }
+
       onClick('reflectionPlayBtn', () => {
         reflectionVoice.togglePlay();
       });
@@ -4530,14 +4737,12 @@
         reflectionVoice.restart();
       });
 
-      // Gran Final: compartir y volver a recorrer
       onClick('shareChristmasBtn', openShareModal);
       onClick('revisitPathBtn', () => {
         renderJourneyMap();
         switchView('journeyView');
       });
 
-      // Modal Compartir
       const shareModal = document.getElementById('shareModal');
       const closeShare = () => {
         if (shareModal) shareModal.classList.remove('open');

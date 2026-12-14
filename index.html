@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>El Camino de Belén — Experiencia Interactiva de Adviento</title>
 
   <!-- Tipografía exclusiva: Poppins -->
@@ -83,6 +83,12 @@
       border: none;
       background: none;
       color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea {
+      -webkit-tap-highlight-color: transparent;
     }
 
     ::-webkit-scrollbar {
@@ -1112,8 +1118,8 @@
       border: 1.5px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.34), 0 0 26px var(--st-surface);
       display: flex;
-      align-items: center;
-      gap: 15px;
+      flex-direction: column;
+      gap: 10px;
       overflow: hidden;
     }
 
@@ -1128,40 +1134,43 @@
       pointer-events: none;
     }
 
+    .heart-head-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .heart-badge-icon {
-      width: 48px;
-      height: 48px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
-      border-radius: 16px;
+      border-radius: 13px;
       background: rgba(255, 255, 255, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.36);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    }
-
-    .heart-spotlight-body {
-      position: relative;
-      z-index: 2;
-      flex: 1;
+      font-size: 1.15rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
 
     .heart-eyebrow {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--gold-bright);
-      margin-bottom: 4px;
     }
 
     .question-text {
-      font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+      position: relative;
+      z-index: 2;
+      font-size: clamp(1.04rem, 1.4vw, 1.2rem);
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.38;
+      line-height: 1.4;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.36);
     }
 
@@ -1399,9 +1408,17 @@
       border: 1.5px solid rgba(56, 189, 248, 0.5);
     }
 
+    .contemplation-controls-row {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
     .pesebre-mini-frame {
-      width: 96px;
-      height: 78px;
+      width: 102px;
+      height: 82px;
       flex-shrink: 0;
       border-radius: 14px;
       overflow: hidden;
@@ -1448,6 +1465,107 @@
       font-size: 0.88rem;
       font-weight: 800;
       color: var(--gold-bright);
+    }
+
+    /* Invitación a la Novena de Navidad al final de cada día */
+    .novena-invite-card {
+      grid-column: 1 / -1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 240, 175, 0.2), transparent 55%),
+        linear-gradient(135deg, rgba(16, 28, 68, 0.92) 0%, rgba(30, 24, 72, 0.9) 55%, var(--st-surface) 100%);
+      border: 1.5px solid rgba(255, 232, 150, 0.46);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), 0 0 22px rgba(247, 199, 79, 0.16);
+      overflow: hidden;
+    }
+
+    .novena-invite-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #fde047, var(--st-c1), var(--st-c3));
+    }
+
+    .novena-invite-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .novena-invite-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 243, 184, 0.24), var(--st-surface));
+      border: 1.5px solid rgba(255, 232, 150, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 16px var(--st-glow);
+    }
+
+    .novena-invite-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .novena-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+    }
+
+    .novena-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.28;
+    }
+
+    .novena-desc {
+      font-size: 0.85rem;
+      color: var(--warm-cream);
+      line-height: 1.45;
+    }
+
+    .btn-novena-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1c1203;
+      background: linear-gradient(135deg, #fff8d1 0%, #f9ca52 52%, #f59e0b 100%);
+      box-shadow: 0 8px 22px rgba(247, 199, 79, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+      touch-action: manipulation;
+    }
+
+    .btn-novena-link:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(247, 199, 79, 0.6);
     }
 
     /* Barra inferior limpia de navegación y cierre del día */
@@ -1743,7 +1861,7 @@
     }
 
     /* ==========================================================================
-       10. DISEÑO RESPONSIVO (TABLETAS Y CELULARES)
+       10. DISEÑO OPTIMIZADO PARA CELULARES Y TABLETAS (MOBILE-FIRST EXPERIENCE)
        ========================================================================== */
     @media (max-width: 960px) {
       body {
@@ -1758,11 +1876,15 @@
         max-width: none;
         border-radius: 0;
         border: none;
+        box-shadow: none;
       }
 
+      /* Mapa vertical fluido y táctil en celular */
       .journey-scene {
         overflow-y: auto;
-        padding: 24px 16px 40px;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        padding: calc(18px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom));
       }
 
       .journey-path-svg {
@@ -1773,25 +1895,25 @@
         height: auto;
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 16px;
         position: relative;
         z-index: 6;
-        max-width: 520px;
+        max-width: 500px;
         margin: 0 auto;
-        padding: 12px 0 28px;
+        padding: 8px 0 24px;
       }
 
       .stations-layer::before {
         content: '';
         position: absolute;
-        top: 26px;
-        bottom: 26px;
+        top: 28px;
+        bottom: 28px;
         left: 50%;
         transform: translateX(-50%);
-        width: 14px;
+        width: 10px;
         border-radius: var(--radius-pill);
         background: linear-gradient(180deg, #3b82f6 0%, #a855f7 32%, #f43f5e 64%, #facc15 100%);
-        border: 2px dashed rgba(255, 245, 200, 0.55);
+        border: 2px dashed rgba(255, 245, 200, 0.6);
         box-shadow: 0 0 22px rgba(247, 199, 79, 0.35);
         z-index: 1;
       }
@@ -1801,14 +1923,15 @@
         left: auto !important;
         top: auto !important;
         transform: none !important;
-        width: 84%;
+        width: 92%;
         flex-direction: row;
         justify-content: flex-start;
         gap: 14px;
-        background: rgba(12, 22, 54, 0.88);
+        background: rgba(11, 20, 50, 0.92);
         border: 1.5px solid var(--node-c1);
-        padding: 12px 14px;
-        backdrop-filter: blur(8px);
+        border-radius: 22px;
+        padding: 12px 15px;
+        backdrop-filter: blur(10px);
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px var(--node-glow);
       }
 
@@ -1823,9 +1946,10 @@
 
       .station-node.is-pesebre {
         align-self: center;
-        width: 94%;
+        width: 98%;
         justify-content: center;
-        background: linear-gradient(135deg, rgba(120, 53, 15, 0.88), rgba(20, 32, 74, 0.92));
+        background: linear-gradient(135deg, rgba(124, 45, 18, 0.92), rgba(20, 32, 74, 0.95));
+        padding: 14px 16px;
       }
 
       .station-node::before {
@@ -1833,7 +1957,10 @@
       }
 
       .station-node:hover {
-        transform: translateY(-3px) !important;
+        transform: translateY(-2px) !important;
+      }
+      .station-node:active {
+        transform: scale(0.98) !important;
       }
 
       .station-meta {
@@ -1851,101 +1978,344 @@
       .station-node.is-pesebre .station-meta {
         text-align: left;
       }
+      .station-date {
+        font-size: 0.72rem;
+        margin-bottom: 2px;
+      }
       .station-name {
         white-space: normal;
-        font-size: 0.88rem;
+        font-size: 0.96rem;
+        line-height: 1.24;
       }
 
+      /* Vista del día optimizada para lectura fluida en celular */
       .station-shell {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .station-scroll-area {
+        flex: 1;
+        min-height: 0;
         overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        display: flex;
+        flex-direction: column;
       }
 
       .station-hero-banner {
-        padding: 16px 18px 18px;
+        padding: calc(14px + env(safe-area-inset-top)) 16px 18px;
+        gap: 12px;
+      }
+
+      .station-hero-main {
+        align-items: center;
+        gap: 14px;
       }
 
       .station-hero-emblem {
-        width: 64px;
-        height: 64px;
+        width: 66px;
+        height: 66px;
+        border-radius: 20px;
       }
       .station-hero-emblem svg {
-        width: 44px;
-        height: 44px;
+        width: 46px;
+        height: 46px;
+      }
+
+      .scripture-inline-banner {
+        width: 100%;
+        padding: 10px 14px;
+        margin-top: 2px;
       }
 
       .station-body-grid {
+        flex: none;
         grid-template-columns: 1fr;
         overflow-y: visible;
-        padding: 16px 16px 18px;
+        padding: 16px 14px 22px;
         gap: 14px;
+      }
+
+      .station-col-left,
+      .station-col-right {
+        gap: 14px;
+      }
+
+      .story-reflection-wrap,
+      .heart-spotlight,
+      .gesture-atelier {
+        padding: 16px 16px;
+        border-radius: 22px;
+      }
+
+      .reflection-text {
+        font-size: 0.98rem;
+        line-height: 1.72;
+      }
+
+      .question-text {
+        font-size: 1.08rem;
+        line-height: 1.42;
+      }
+
+      .gesture-desc {
+        font-size: 0.96rem;
+        line-height: 1.46;
       }
 
       .gesture-atelier {
         overflow-y: visible;
       }
 
-      .station-actions-bar {
-        padding: 12px 16px 18px;
+      /* Evita el zoom automático en iOS y facilita escribir en celular */
+      .advent-input,
+      .advent-textarea {
+        font-size: 16px;
+        padding: 12px 14px;
       }
 
+      .choice-chip {
+        padding: 10px 14px;
+        font-size: 0.86rem;
+        min-height: 42px;
+      }
+
+      /* Día 8: imagen del pesebre grande y panorámica para contemplar en celular */
       .contemplation-widget {
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 14px;
+      }
+
+      .pesebre-mini-frame {
+        width: 100%;
+        height: 146px;
+        border-radius: 16px;
+      }
+
+      .contemplation-controls-row {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      /* Tarjeta de invitación a la Novena en celular */
+      .novena-invite-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        padding: 16px;
+      }
+
+      .novena-invite-left {
+        align-items: flex-start;
+      }
+
+      .novena-title {
+        font-size: 1.04rem;
+      }
+
+      .novena-desc {
+        font-size: 0.9rem;
+      }
+
+      .btn-novena-link {
+        width: 100%;
+        min-height: 48px;
+        font-size: 0.94rem;
+        padding: 12px 18px;
+      }
+
+      /* Barra fija inferior en la zona cómoda del pulgar */
+      .station-actions-bar {
+        position: relative;
+        z-index: 12;
+        padding: 11px 14px calc(12px + env(safe-area-inset-bottom));
+        background: rgba(8, 15, 38, 0.95);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .btn-complete-day {
+        width: 100%;
+        min-height: 48px;
+        font-size: 0.95rem;
+        padding: 12px 18px;
+      }
+
+      .station-nav-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .station-nav-group .btn-glass {
+        min-height: 42px;
+        width: 100%;
+        font-size: 0.84rem;
+      }
+
+      .btn-mobile-full {
+        width: 100%;
+        min-height: 44px;
+      }
+
+      .toast-container {
+        bottom: calc(124px + env(safe-area-inset-bottom));
       }
     }
 
     @media (max-width: 560px) {
+      #welcomeView {
+        padding: calc(14px + env(safe-area-inset-top)) 18px 0;
+      }
       .welcome-ornaments .left-2,
       .welcome-ornaments .right-2 {
         display: none;
       }
       .welcome-center {
-        padding-bottom: 84px;
+        padding-bottom: 112px;
       }
       .title-3d {
-        font-size: clamp(2.85rem, 11vw, 3.8rem);
+        font-size: clamp(2.85rem, 12.2vw, 3.85rem);
+        margin-bottom: 10px;
+      }
+      .welcome-subtitle {
+        font-size: 0.96rem;
+        margin-bottom: 20px;
       }
       .bethlehem-star-wrapper {
-        width: 96px;
-        height: 96px;
+        width: 88px;
+        height: 88px;
+        margin-bottom: 2px;
       }
       .star-svg {
-        width: 86px;
-        height: 86px;
+        width: 80px;
+        height: 80px;
+      }
+      .welcome-landscape {
+        height: 30%;
+        min-height: 138px;
       }
       .btn-primary-gold {
         width: 100%;
-        max-width: 310px;
-        padding: 15px 24px;
+        max-width: 320px;
+        min-height: 52px;
+        padding: 14px 24px;
+        font-size: 1rem;
       }
+
       .station-node {
-        width: 92%;
+        width: 96%;
+        padding: 11px 13px;
       }
       .station-orb {
         width: 62px;
         height: 62px;
         flex-shrink: 0;
       }
+      .station-node.is-pesebre .station-orb {
+        width: 70px;
+        height: 70px;
+      }
+      .station-orb svg {
+        width: 42px;
+        height: 42px;
+      }
+
+      .station-hero-topbar {
+        gap: 8px;
+      }
+      .btn-back-map {
+        padding: 7px 12px;
+        font-size: 0.78rem;
+        min-height: 36px;
+      }
+      .day-ribbon-pill {
+        padding: 6px 12px;
+        font-size: 0.74rem;
+      }
+
+      .station-hero-emblem {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+      }
+      .station-hero-emblem svg {
+        width: 40px;
+        height: 40px;
+      }
+      .station-heading {
+        font-size: clamp(1.85rem, 7.8vw, 2.45rem);
+        line-height: 1.08;
+      }
+      .scripture-quote {
+        font-size: 0.96rem;
+      }
+
+      /* Cápsula de audio cómoda y limpia en pantallas estrechas */
+      .audio-reflection-capsule {
+        padding: 10px 12px;
+        border-radius: 20px;
+        gap: 10px;
+      }
+      .btn-audio-play {
+        width: 44px;
+        height: 44px;
+      }
+      .btn-audio-reset {
+        width: 36px;
+        height: 36px;
+      }
+      .audio-reflection-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+      }
+      .audio-wave {
+        display: none;
+      }
+
+      /* Gran final adaptado a pantalla de celular */
+      #finaleView {
+        padding: calc(18px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+      }
+      .nativity-stage {
+        height: 185px;
+      }
+      .finale-message {
+        padding: 14px 16px;
+        font-size: 0.96rem;
+      }
+      .finale-actions {
+        width: 100%;
+        flex-direction: column;
+      }
+      .finale-actions .btn-primary-gold,
+      .finale-actions .btn-glass {
+        width: 100%;
+        max-width: none;
+        min-height: 48px;
+      }
+    }
+
+    @media (max-width: 375px) {
       .station-hero-main {
         flex-direction: column;
         align-items: flex-start;
         gap: 10px;
       }
-      .station-heading {
-        font-size: clamp(1.95rem, 8.2vw, 2.5rem);
-      }
-      .heart-spotlight {
+      .contemplation-controls-row {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-      .station-actions-bar {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .station-nav-group {
-        justify-content: space-between;
+        text-align: center;
       }
     }
   </style>
@@ -2386,118 +2756,144 @@
          ====================================================================== -->
     <section class="view" id="stationView" aria-label="Estación del día">
       <div class="station-shell" id="stationShell">
-        <!-- Cabecera panorámica del día: título grande, icono 3D y cita bíblica -->
-        <header class="station-hero-banner">
-          <div class="station-photo-frame">
-            <img id="stationPhotoImg" class="station-photo-img" alt="Escena navideña de Adviento" />
-            <div id="stationPhotoFallback" class="station-photo-fallback" aria-hidden="true"></div>
-            <div class="station-photo-overlay"></div>
-            <div class="station-nativity-horizon" aria-hidden="true">
-              <svg viewBox="0 0 600 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 92 Q140 40, 300 72 T600 54 L600 120 L0 120 Z" fill="#08122b" />
-                <g fill="#162958">
-                  <rect x="424" y="42" width="34" height="38" rx="2" />
-                  <path d="M428 42 Q441 22, 454 42 Z" fill="#2d478a" />
-                  <rect x="464" y="34" width="44" height="46" rx="2" />
-                  <path d="M470 34 Q486 10, 502 34 Z" fill="#3e59a3" />
-                  <path d="M518 54 L552 30 L586 54" stroke="#d98b34" stroke-width="4.5" fill="none" />
-                </g>
-                <rect x="437" y="52" width="6" height="8" rx="3" fill="#fde047" />
-                <rect x="481" y="46" width="6" height="9" rx="3" fill="#fde047" />
-                <circle cx="552" cy="48" r="7" fill="#fff2b2" opacity="0.65" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="station-hero-topbar">
-            <button class="btn-back-map" id="backToJourneyBtn" type="button">
-              <span>←</span>
-              <span>Volver al camino</span>
-            </button>
-            <div class="day-ribbon-pill" id="stationDatePill">16 de diciembre · Día 1</div>
-          </div>
-
-          <div class="station-hero-main">
-            <div class="station-hero-emblem" id="stationHeroEmblem" aria-hidden="true"></div>
-            <div class="station-title-block">
-              <h2 class="station-heading" id="stationHeading">Intencionar el camino</h2>
-              <div class="scripture-inline-banner">
-                <span class="scripture-quote" id="stationQuote">«Hágase en mí según tu palabra».</span>
-                <span class="scripture-ref" id="stationRef">(Lc 1,38)</span>
+        <div class="station-scroll-area" id="stationScrollArea">
+          <!-- Cabecera panorámica del día: título grande, icono 3D y cita bíblica -->
+          <header class="station-hero-banner">
+            <div class="station-photo-frame">
+              <img id="stationPhotoImg" class="station-photo-img" alt="Escena navideña de Adviento" />
+              <div id="stationPhotoFallback" class="station-photo-fallback" aria-hidden="true"></div>
+              <div class="station-photo-overlay"></div>
+              <div class="station-nativity-horizon" aria-hidden="true">
+                <svg viewBox="0 0 600 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M0 92 Q140 40, 300 72 T600 54 L600 120 L0 120 Z" fill="#08122b" />
+                  <g fill="#162958">
+                    <rect x="424" y="42" width="34" height="38" rx="2" />
+                    <path d="M428 42 Q441 22, 454 42 Z" fill="#2d478a" />
+                    <rect x="464" y="34" width="44" height="46" rx="2" />
+                    <path d="M470 34 Q486 10, 502 34 Z" fill="#3e59a3" />
+                    <path d="M518 54 L552 30 L586 54" stroke="#d98b34" stroke-width="4.5" fill="none" />
+                  </g>
+                  <rect x="437" y="52" width="6" height="8" rx="3" fill="#fde047" />
+                  <rect x="481" y="46" width="6" height="9" rx="3" fill="#fde047" />
+                  <circle cx="552" cy="48" r="7" fill="#fff2b2" opacity="0.65" />
+                </svg>
               </div>
             </div>
-          </div>
-        </header>
 
-        <!-- Cuerpo organizado en 2 columnas: todo el contenido visible de un vistazo -->
-        <div class="station-body-grid" id="stationContentCol">
-          <!-- Columna izquierda: Reflexión + Audio exclusivo + Pregunta -->
-          <div class="station-col-left">
-            <article class="story-reflection-wrap">
-              <div>
-                <div class="story-header-row" style="margin-bottom: 10px;">
-                  <span class="story-tag">✦ Reflexión</span>
-                  <span class="story-subtag" id="stationThemeTag">El sí que abre el camino</span>
-                </div>
-                <p class="reflection-text" id="stationReflection"></p>
+            <div class="station-hero-topbar">
+              <button class="btn-back-map" id="backToJourneyBtn" type="button">
+                <span>←</span>
+                <span>Volver al camino</span>
+              </button>
+              <div class="day-ribbon-pill" id="stationDatePill">16 de diciembre · Día 1</div>
+            </div>
+
+            <div class="station-hero-main">
+              <div class="station-hero-emblem" id="stationHeroEmblem" aria-hidden="true"></div>
+              <div class="station-title-block">
+                <h2 class="station-heading" id="stationHeading">Intencionar el camino</h2>
               </div>
+            </div>
 
-              <!-- Único audio de la experiencia: Exclusivamente la reflexión del día -->
-              <div class="audio-reflection-capsule" id="audioReflectionBar">
-                <button
-                  type="button"
-                  class="btn-audio-play"
-                  id="reflectionPlayBtn"
-                  aria-label="Escuchar audio de la reflexión del día"
-                  title="Escuchar reflexión"
-                >▶</button>
-                <div class="audio-reflection-info">
-                  <div class="audio-reflection-top">
-                    <span>🎧 Escuchar reflexión</span>
-                    <span class="audio-status-text" id="reflectionAudioStatus">Lista para escuchar</span>
-                  </div>
-                  <div class="audio-progress-track">
-                    <div class="audio-progress-bar" id="reflectionAudioProgress"></div>
-                  </div>
-                </div>
-                <div class="audio-wave" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <button
-                  type="button"
-                  class="btn-audio-reset"
-                  id="reflectionResetBtn"
-                  aria-label="Reiniciar audio de la reflexión"
-                  title="Volver a escuchar"
-                >↺</button>
-              </div>
-            </article>
+            <div class="scripture-inline-banner" style="position:relative;z-index:4;">
+              <span class="scripture-quote" id="stationQuote">«Hágase en mí según tu palabra».</span>
+              <span class="scripture-ref" id="stationRef">(Lc 1,38)</span>
+            </div>
+          </header>
 
-            <article class="heart-spotlight">
-              <div class="heart-badge-icon" aria-hidden="true">💛</div>
-              <div class="heart-spotlight-body">
-                <div class="heart-eyebrow">Pregunta</div>
+          <!-- Cuerpo organizado: en celular fluye en bloques claros y amplios -->
+          <div class="station-body-grid" id="stationContentCol">
+            <!-- Columna izquierda: Reflexión + Audio exclusivo + Pregunta -->
+            <div class="station-col-left">
+              <article class="story-reflection-wrap">
+                <div>
+                  <div class="story-header-row" style="margin-bottom: 10px;">
+                    <span class="story-tag">✦ Reflexión</span>
+                    <span class="story-subtag" id="stationThemeTag">El sí que abre el camino</span>
+                  </div>
+                  <p class="reflection-text" id="stationReflection"></p>
+                </div>
+
+                <!-- Único audio de la experiencia: Exclusivamente la reflexión del día -->
+                <div class="audio-reflection-capsule" id="audioReflectionBar">
+                  <button
+                    type="button"
+                    class="btn-audio-play"
+                    id="reflectionPlayBtn"
+                    aria-label="Escuchar audio de la reflexión del día"
+                    title="Escuchar reflexión"
+                  >▶</button>
+                  <div class="audio-reflection-info">
+                    <div class="audio-reflection-top">
+                      <span>🎧 Escuchar reflexión</span>
+                      <span class="audio-status-text" id="reflectionAudioStatus">Lista para escuchar</span>
+                    </div>
+                    <div class="audio-progress-track">
+                      <div class="audio-progress-bar" id="reflectionAudioProgress"></div>
+                    </div>
+                  </div>
+                  <div class="audio-wave" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-audio-reset"
+                    id="reflectionResetBtn"
+                    aria-label="Reiniciar audio de la reflexión"
+                    title="Volver a escuchar"
+                  >↺</button>
+                </div>
+              </article>
+
+              <article class="heart-spotlight">
+                <div class="heart-head-row">
+                  <div class="heart-badge-icon" aria-hidden="true">💛</div>
+                  <div class="heart-eyebrow">Pregunta</div>
+                </div>
                 <p class="question-text" id="stationQuestion"></p>
-              </div>
-            </article>
-          </div>
+              </article>
+            </div>
 
-          <!-- Columna derecha: Gesto del día y taller creativo interactivo -->
-          <div class="station-col-right">
-            <article class="gesture-atelier">
-              <div class="gesture-atelier-head">
-                <div class="gesture-pill-icon" id="gestureIconBadge" aria-hidden="true">🕯️</div>
-                <div class="gesture-head-text">
-                  <div class="gesture-eyebrow">Gesto</div>
-                  <p class="gesture-desc" id="stationGestureDesc"></p>
+            <!-- Columna derecha: Gesto del día y taller creativo interactivo -->
+            <div class="station-col-right">
+              <article class="gesture-atelier">
+                <div class="gesture-atelier-head">
+                  <div class="gesture-pill-icon" id="gestureIconBadge" aria-hidden="true">🕯️</div>
+                  <div class="gesture-head-text">
+                    <div class="gesture-eyebrow">Gesto</div>
+                    <p class="gesture-desc" id="stationGestureDesc"></p>
+                  </div>
+                </div>
+                <div id="stationInteractiveArea"></div>
+              </article>
+            </div>
+
+            <!-- Invitación a realizar la Novena de Navidad al final de cada día -->
+            <aside class="novena-invite-card" aria-label="Invitación a la Novena de Navidad">
+              <div class="novena-invite-left">
+                <div class="novena-invite-icon" aria-hidden="true">🕯️</div>
+                <div class="novena-invite-copy">
+                  <span class="novena-eyebrow">✦ Continúa en oración</span>
+                  <h3 class="novena-title">Te invitamos a realizar la Novena de Navidad</h3>
+                  <p class="novena-desc">
+                    Cierra este día rezando la Novena y preparando tu corazón en familia o comunidad.
+                  </p>
                 </div>
               </div>
-              <div id="stationInteractiveArea"></div>
-            </article>
+              <a
+                class="btn-novena-link"
+                href="https://view.genially.com/672bd7a2396e1448e3348ed7"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>✨ Ir a la Novena de Navidad</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </aside>
           </div>
         </div>
 
-        <!-- Barra inferior limpia de navegación entre días e iluminación -->
+        <!-- Barra inferior fija en celular para fácil acceso con el pulgar -->
         <footer class="station-actions-bar">
           <div class="station-nav-group">
             <button class="btn-glass" id="prevStationBtn" type="button">← Día anterior</button>
@@ -3594,7 +3990,10 @@
       nextBtn.disabled = dayNumber >= 9;
 
       updateCompleteButtonUI(dayNumber);
-      document.getElementById('stationContentCol').scrollTop = 0;
+      const contentEl = document.getElementById('stationContentCol');
+      if (contentEl) contentEl.scrollTop = 0;
+      const scrollAreaEl = document.getElementById('stationScrollArea');
+      if (scrollAreaEl) scrollAreaEl.scrollTop = 0;
       const shellEl = document.getElementById('stationShell');
       if (shellEl) shellEl.scrollTop = 0;
 
@@ -3857,7 +4256,7 @@
               <label class="field-label" for="day7Hope" style="margin-bottom:0;">💌 Tu palabra de esperanza para regalar hoy:</label>
               <textarea id="day7Hope" class="advent-textarea" style="min-height:84px;">${escapeHtml(defaultHope)}</textarea>
               <div style="display:flex;justify-content:flex-end;">
-                <button type="button" class="btn-glass" id="copyHopeBtn">📋 Copiar palabra de esperanza</button>
+                <button type="button" class="btn-glass btn-mobile-full" id="copyHopeBtn">📋 Copiar palabra de esperanza</button>
               </div>
             </div>
           `;
@@ -3888,28 +4287,30 @@
               <div class="pesebre-mini-frame">
                 <img src="${station.photoUrl}" alt="Imagen del pesebre para contemplar" onerror="this.style.display='none'" />
               </div>
-              <div class="timer-ring-wrap">
-                <svg viewBox="0 0 74 74">
-                  <circle class="timer-ring-bg" cx="37" cy="37" r="30"></circle>
-                  <circle
-                    class="timer-ring-fg"
-                    id="timerRingFg"
-                    cx="37"
-                    cy="37"
-                    r="30"
-                    stroke-dasharray="${circumference}"
-                    stroke-dashoffset="${saved.completedTimer ? 0 : circumference}"
-                  ></circle>
-                </svg>
-                <div class="timer-text" id="timerDisplay">${saved.completedTimer ? '✓' : '02:00'}</div>
-              </div>
-              <div style="flex:1;min-width:160px;">
-                <p style="font-size:0.82rem;color:var(--warm-cream);line-height:1.45;margin-bottom:8px;">
-                  Contempla el pesebre y conversa serenamente con Jesús.
-                </p>
-                <button type="button" class="btn-glass" id="toggleTimerBtn" style="padding:7px 13px;font-size:0.78rem;">
-                  ${saved.completedTimer ? '↻ Repetir 2 minutos' : '▶ Iniciar 2 minutos'}
-                </button>
+              <div class="contemplation-controls-row">
+                <div class="timer-ring-wrap">
+                  <svg viewBox="0 0 74 74">
+                    <circle class="timer-ring-bg" cx="37" cy="37" r="30"></circle>
+                    <circle
+                      class="timer-ring-fg"
+                      id="timerRingFg"
+                      cx="37"
+                      cy="37"
+                      r="30"
+                      stroke-dasharray="${circumference}"
+                      stroke-dashoffset="${saved.completedTimer ? 0 : circumference}"
+                    ></circle>
+                  </svg>
+                  <div class="timer-text" id="timerDisplay">${saved.completedTimer ? '✓' : '02:00'}</div>
+                </div>
+                <div style="flex:1;min-width:140px;">
+                  <p style="font-size:0.84rem;color:var(--warm-cream);line-height:1.45;margin-bottom:9px;">
+                    Contempla el pesebre y conversa serenamente con Jesús.
+                  </p>
+                  <button type="button" class="btn-glass btn-mobile-full" id="toggleTimerBtn" style="padding:8px 14px;font-size:0.82rem;">
+                    ${saved.completedTimer ? '↻ Repetir 2 minutos' : '▶ Iniciar 2 minutos'}
+                  </button>
+                </div>
               </div>
             </div>
             <div style="margin-top:10px;">

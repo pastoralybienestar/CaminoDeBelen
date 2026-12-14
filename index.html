@@ -403,6 +403,68 @@
       cursor: not-allowed;
     }
 
+    /* Botón discreto flotante de música navideña */
+    .floating-music-btn {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top));
+      right: 14px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(10, 18, 46, 0.82);
+      border: 1.5px solid rgba(255, 224, 130, 0.44);
+      color: var(--warm-white);
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      transition: var(--transition-smooth);
+    }
+    .floating-music-btn:hover {
+      background: rgba(247, 199, 79, 0.22);
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+    .floating-music-btn.is-playing,
+    .btn-music-mini.is-playing {
+      background: linear-gradient(135deg, rgba(247, 199, 79, 0.3), rgba(234, 88, 12, 0.28));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(247, 199, 79, 0.45), 0 6px 18px rgba(0, 0, 0, 0.38);
+    }
+
+    .topbar-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-music-mini {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      background: rgba(8, 15, 38, 0.78);
+      border: 1.5px solid rgba(255, 224, 130, 0.44);
+      color: var(--warm-white);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: var(--transition-smooth);
+    }
+    .btn-music-mini:hover {
+      transform: scale(1.07);
+      border-color: var(--gold-bright);
+    }
+
     /* ==========================================================================
        5. VISTA DEL CAMINO INTERACTIVO PURO (SIN BANNER INFERIOR NI SUPERIOR)
        ========================================================================== */
@@ -2340,6 +2402,11 @@
          VISTA 1: PANTALLA DE BIENVENIDA CON TÍTULO GRANDE
          ====================================================================== -->
     <section class="view active" id="welcomeView" aria-label="Bienvenida a El Camino de Belén">
+      <button class="floating-music-btn" id="welcomeMusicBtn" type="button" aria-label="Activar o silenciar sonido navideño">
+        <span class="music-icon">🔇</span>
+        <span class="music-label">Sonido navideño</span>
+      </button>
+
       <!-- Adornos navideños colgantes -->
       <div class="welcome-ornaments" aria-hidden="true">
         <div class="ornament-hang left-1">
@@ -2563,6 +2630,11 @@
          VISTA 2: CAMINO INTERACTIVO DE LAS 9 ESTACIONES (SIN BANNER INFERIOR)
          ====================================================================== -->
     <section class="view" id="journeyView" aria-label="Camino interactivo hacia Belén">
+      <button class="floating-music-btn" id="journeyMusicBtn" type="button" aria-label="Activar o silenciar sonido navideño">
+        <span class="music-icon">🔇</span>
+        <span class="music-label">Sonido navideño</span>
+      </button>
+
       <!-- Escenario vertical dedicado para celular: Estrella, Reyes Magos, Belén y Pesebre sin recortes -->
       <svg class="journey-backdrop-mobile" viewBox="0 0 430 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -2962,7 +3034,12 @@
                 <span>←</span>
                 <span>Volver al camino</span>
               </button>
-              <div class="day-ribbon-pill" id="stationDatePill">16 de diciembre · Día 1</div>
+              <div class="topbar-right-group">
+                <div class="day-ribbon-pill" id="stationDatePill">16 de diciembre · Día 1</div>
+                <button class="btn-music-mini" id="stationMusicBtn" type="button" aria-label="Activar o silenciar sonido navideño" title="Sonido navideño">
+                  <span class="music-icon">🔇</span>
+                </button>
+              </div>
             </div>
 
             <div class="station-hero-main">
@@ -3098,6 +3175,11 @@
          VISTA 4: GRAN FINAL — LA LLEGADA A BELÉN
          ====================================================================== -->
     <section class="view" id="finaleView" aria-label="Gran final: La llegada a Belén">
+      <button class="floating-music-btn" id="finaleMusicBtn" type="button" aria-label="Activar o silenciar sonido navideño">
+        <span class="music-icon">🔇</span>
+        <span class="music-label">Sonido navideño</span>
+      </button>
+
       <img
         class="finale-bg-photo"
         src="https://images.pexels.com/photos/753561/pexels-photo-753561.jpeg?auto=compress&cs=tinysrgb&w=1200"
@@ -3639,8 +3721,261 @@
     }
 
     /* ==========================================================================
-       3. ÚNICO MOTOR DE AUDIO: EXCLUSIVAMENTE LA REFLEXIÓN DEL DÍA
+       3. MOTOR DE SONIDO NAVIDEÑO (MELODÍA NOCHE DE PAZ + CAMPANILLAS) Y VOZ
        ========================================================================== */
+    class ChristmasSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.enabled = false;
+        this.userMuted = false;
+        this.musicTimer = null;
+        this.noteIndex = 0;
+        this.isDucked = false;
+
+        // Melodía tradicional de «Noche de Paz» en Do mayor (rango claro para parlante de celular)
+        this.melody = [
+          // Noche de paz
+          { f: 392.00, d: 1.05, chord: [261.63, 329.63] },
+          { f: 440.00, d: 0.42, chord: null },
+          { f: 392.00, d: 0.75, chord: null },
+          { f: 329.63, d: 1.80, chord: [261.63, 329.63] },
+          // Noche de amor
+          { f: 392.00, d: 1.05, chord: [261.63, 329.63] },
+          { f: 440.00, d: 0.42, chord: null },
+          { f: 392.00, d: 0.75, chord: null },
+          { f: 329.63, d: 1.80, chord: [261.63, 329.63] },
+          // Todo duerme en derredor
+          { f: 587.33, d: 1.15, chord: [293.66, 392.00] },
+          { f: 587.33, d: 0.62, chord: null },
+          { f: 493.88, d: 1.75, chord: [246.94, 392.00] },
+          { f: 523.25, d: 1.15, chord: [261.63, 329.63] },
+          { f: 523.25, d: 0.62, chord: null },
+          { f: 392.00, d: 1.75, chord: [261.63, 329.63] },
+          // Entre los astros que esparcen su luz
+          { f: 440.00, d: 1.10, chord: [349.23, 440.00] },
+          { f: 440.00, d: 0.60, chord: null },
+          { f: 523.25, d: 0.95, chord: [349.23, 440.00] },
+          { f: 493.88, d: 0.42, chord: null },
+          { f: 440.00, d: 0.70, chord: null },
+          { f: 392.00, d: 1.00, chord: [261.63, 329.63] },
+          { f: 440.00, d: 0.42, chord: null },
+          { f: 392.00, d: 0.72, chord: null },
+          { f: 329.63, d: 1.75, chord: [261.63, 329.63] },
+          // Bella anunciando al niñito Jesús
+          { f: 440.00, d: 1.10, chord: [349.23, 440.00] },
+          { f: 440.00, d: 0.60, chord: null },
+          { f: 523.25, d: 0.95, chord: [349.23, 440.00] },
+          { f: 493.88, d: 0.42, chord: null },
+          { f: 440.00, d: 0.70, chord: null },
+          { f: 392.00, d: 1.00, chord: [261.63, 329.63] },
+          { f: 440.00, d: 0.42, chord: null },
+          { f: 392.00, d: 0.72, chord: null },
+          { f: 329.63, d: 1.75, chord: [261.63, 329.63] },
+          // Brilla la estrella de paz
+          { f: 587.33, d: 1.10, chord: [293.66, 392.00] },
+          { f: 587.33, d: 0.60, chord: null },
+          { f: 698.46, d: 0.95, chord: [293.66, 349.23] },
+          { f: 587.33, d: 0.42, chord: null },
+          { f: 493.88, d: 0.72, chord: null },
+          { f: 523.25, d: 1.50, chord: [261.63, 329.63] },
+          { f: 659.25, d: 1.65, chord: [261.63, 329.63] },
+          // Cierre sereno
+          { f: 523.25, d: 0.85, chord: [261.63, 329.63] },
+          { f: 392.00, d: 0.55, chord: null },
+          { f: 329.63, d: 0.78, chord: null },
+          { f: 392.00, d: 0.95, chord: [246.94, 293.66] },
+          { f: 349.23, d: 0.45, chord: null },
+          { f: 293.66, d: 0.75, chord: null },
+          { f: 261.63, d: 2.30, chord: [261.63, 329.63, 392.00] }
+        ];
+      }
+
+      init() {
+        if (this.ctx) return true;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.55;
+          this.masterGain.connect(this.ctx.destination);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Desbloquea la sesión de audio en celulares (iOS Safari / Android Chrome) dentro de un toque
+      unlock() {
+        if (!this.init()) return false;
+        try {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          const buffer = this.ctx.createBuffer(1, 1, 22050);
+          const source = this.ctx.createBufferSource();
+          source.buffer = buffer;
+          source.connect(this.ctx.destination);
+          source.start(0);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      enable() {
+        if (!this.unlock()) {
+          showToast('Tu navegador no permite activar el sonido navideño.');
+          return;
+        }
+        this.enabled = true;
+        this.userMuted = false;
+        const target = this.isDucked ? 0.14 : 0.55;
+        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.12);
+        this.startMusicLoop();
+        updateMusicButtons();
+      }
+
+      startOnUserGesture() {
+        if (this.userMuted) return;
+        if (!this.enabled) {
+          this.enable();
+        } else if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      disable() {
+        this.enabled = false;
+        this.userMuted = true;
+        if (this.musicTimer) {
+          clearTimeout(this.musicTimer);
+          this.musicTimer = null;
+        }
+        if (this.ctx && this.masterGain) {
+          this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+          this.masterGain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
+        }
+        updateMusicButtons();
+      }
+
+      toggle() {
+        if (this.enabled) {
+          this.disable();
+        } else {
+          this.enable();
+          this.playStarFlare();
+        }
+      }
+
+      // Baja suavemente la música navideña mientras se escucha la reflexión narrada
+      setDucking(duck) {
+        this.isDucked = duck;
+        if (!this.enabled || !this.ctx || !this.masterGain) return;
+        const target = duck ? 0.12 : 0.55;
+        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.18);
+      }
+
+      playTone(freq, duration, type = 'sine', volume = 0.22, delay = 0) {
+        if (!this.enabled || !this.ctx) return;
+        try {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + duration + 0.06);
+        } catch (_) {}
+      }
+
+      startMusicLoop() {
+        if (!this.enabled || this.musicTimer) return;
+        const playNext = () => {
+          if (!this.enabled) {
+            this.musicTimer = null;
+            return;
+          }
+          const step = this.melody[this.noteIndex % this.melody.length];
+          // Caja musical navideña cálida + destello de campanilla en octava superior
+          this.playTone(step.f, step.d * 1.45, 'triangle', 0.24, 0);
+          this.playTone(step.f * 2, step.d * 1.15, 'sine', 0.13, 0.01);
+          this.playTone(step.f * 3, step.d * 0.45, 'sine', 0.035, 0.015);
+
+          // Acorde cálido de acompañamiento
+          if (step.chord) {
+            step.chord.forEach((cf, idx) => {
+              this.playTone(cf, step.d * 2.1, 'sine', 0.09, idx * 0.03);
+            });
+          }
+
+          this.noteIndex++;
+          this.musicTimer = setTimeout(playNext, step.d * 920);
+        };
+        playNext();
+      }
+
+      playStarFlare() {
+        if (!this.enabled) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        notes.forEach((n, idx) => {
+          this.playTone(n, 0.95, 'sine', 0.18, idx * 0.065);
+          this.playTone(n * 2, 0.55, 'triangle', 0.06, idx * 0.065 + 0.015);
+        });
+      }
+
+      playBellChime(dayIdx = 0) {
+        if (!this.enabled) return;
+        const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66];
+        const base = scale[dayIdx % scale.length];
+        this.playTone(base, 1.1, 'sine', 0.22, 0);
+        this.playTone(base * 1.5, 0.85, 'triangle', 0.1, 0.05);
+        this.playTone(base * 2, 0.7, 'sine', 0.08, 0.1);
+      }
+
+      playComplete() {
+        if (!this.enabled) return;
+        const chord = [523.25, 659.25, 783.99, 1046.5];
+        chord.forEach((f, i) => this.playTone(f, 1.35, 'sine', 0.2, i * 0.08));
+      }
+
+      playFinale() {
+        if (!this.enabled) return;
+        const notes = [261.63, 392.0, 523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+        notes.forEach((f, i) => {
+          this.playTone(f, 2.4, i < 2 ? 'triangle' : 'sine', 0.17, i * 0.09);
+        });
+      }
+    }
+
+    const christmasAudio = new ChristmasSoundEngine();
+
+    function updateMusicButtons() {
+      const ids = ['welcomeMusicBtn', 'journeyMusicBtn', 'stationMusicBtn', 'finaleMusicBtn'];
+      ids.forEach((id) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.toggle('is-playing', christmasAudio.enabled);
+        const icon = btn.querySelector('.music-icon');
+        const label = btn.querySelector('.music-label');
+        if (icon) icon.textContent = christmasAudio.enabled ? '🎵' : '🔇';
+        if (label) label.textContent = christmasAudio.enabled ? 'Navidad activa' : 'Sonido navideño';
+      });
+    }
+
     class ReflectionVoicePlayer {
       constructor() {
         this.supported = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -3692,6 +4027,7 @@
           try {
             window.speechSynthesis.pause();
             this.state = 'paused';
+            christmasAudio.setDucking(false);
             this.updateUI();
           } catch (_) {
             this.stop();
@@ -3703,6 +4039,7 @@
           try {
             window.speechSynthesis.resume();
             this.state = 'playing';
+            christmasAudio.setDucking(true);
             this.updateUI();
             return;
           } catch (_) {
@@ -3715,6 +4052,7 @@
         }
         this.state = 'playing';
         this.activeSessionId++;
+        christmasAudio.setDucking(true);
         this.updateUI();
         this.speakCurrentSegment(this.activeSessionId);
       }
@@ -3725,6 +4063,7 @@
         if (this.currentIndex >= this.segments.length) {
           this.state = 'idle';
           this.currentIndex = 0;
+          christmasAudio.setDucking(false);
           this.updateUI(true);
           return;
         }
@@ -3776,6 +4115,7 @@
             window.speechSynthesis.cancel();
           } catch (_) {}
         }
+        christmasAudio.setDucking(false);
         this.updateUI();
       }
 
@@ -4106,6 +4446,8 @@
         `;
 
         btn.addEventListener('click', () => {
+          christmasAudio.startOnUserGesture();
+          christmasAudio.playBellChime(station.dayNumber - 1);
           const rect = btn.getBoundingClientRect();
           emitSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
           openStation(station.dayNumber);
@@ -4622,6 +4964,7 @@
       if (dayNumber === 9) {
         launchGrandFinale();
       } else {
+        christmasAudio.playComplete();
         showToast(
           isNew
             ? `✨ ¡Estación ${dayNumber} iluminada! Estás un paso más cerca de Belén.`
@@ -4652,6 +4995,7 @@
 
       const burst = document.getElementById('lightBurst');
       burst.classList.add('active');
+      christmasAudio.playFinale();
       emitSparkles(window.innerWidth / 2, window.innerHeight * 0.35, 42);
 
       setTimeout(() => {
@@ -4684,6 +5028,8 @@
       };
 
       onClick('startJourneyBtn', (e) => {
+        christmasAudio.startOnUserGesture();
+        christmasAudio.playStarFlare();
         const rect = e.currentTarget.getBoundingClientRect();
         emitSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 36);
 
@@ -4705,14 +5051,20 @@
 
       onClick('prevStationBtn', () => {
         if (appState.activeDayNumber > 1) {
+          christmasAudio.playBellChime(appState.activeDayNumber - 2);
           openStation(appState.activeDayNumber - 1);
         }
       });
 
       onClick('nextStationBtn', () => {
         if (appState.activeDayNumber < 9) {
+          christmasAudio.playBellChime(appState.activeDayNumber);
           openStation(appState.activeDayNumber + 1);
         }
+      });
+
+      ['welcomeMusicBtn', 'journeyMusicBtn', 'stationMusicBtn', 'finaleMusicBtn'].forEach((id) => {
+        onClick(id, () => christmasAudio.toggle());
       });
 
       onClick('completeStationBtn', completeCurrentStation);
@@ -4778,6 +5130,7 @@
       animateSky();
       bindEvents();
       renderJourneyMap();
+      updateMusicButtons();
     };
   </script>
 </body>

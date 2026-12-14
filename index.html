@@ -651,7 +651,64 @@
       width: 48px;
       height: 48px;
       filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.48));
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: iconFloatAlive 3.4s ease-in-out infinite;
+      will-change: transform;
+      transition: filter 0.35s ease;
+    }
+
+    /* Desfase suave para que los 9 íconos floten de forma orgánica y viva */
+    .station-node:nth-child(2n) .station-orb svg { animation-delay: -0.9s; }
+    .station-node:nth-child(3n) .station-orb svg { animation-delay: -1.8s; }
+    .station-node:nth-child(4n) .station-orb svg { animation-delay: -2.5s; }
+
+    .station-node.is-pesebre .station-orb svg {
+      width: 58px;
+      height: 58px;
+    }
+
+    .station-node:hover .station-orb {
+      transform: scale(1.08);
+    }
+    .station-node:hover .station-orb svg {
+      animation-duration: 1.8s;
+    }
+/* ... existing code ... -->
+    /* Estado bloqueado hasta que llegue su fecha en diciembre (mantiene movimiento vivo) */
+    .station-node.locked {
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+    .station-node.locked::before {
+      opacity: 0.3;
+    }
+    .station-node.locked:hover {
+      transform: translate(-50%, -50%) scale(1.03);
+      z-index: 10;
+    }
+    .station-node.locked:hover::before {
+      transform: translateX(-50%) scale(1.06);
+    }
+    .station-node.locked .station-orbit {
+      display: block;
+      opacity: 0.48;
+      border-color: rgba(255, 232, 155, 0.5);
+      animation: spinSlow 20s linear infinite;
+    }
+    .station-node.locked .station-orb {
+      background: linear-gradient(145deg, rgba(24, 36, 74, 0.92), rgba(10, 17, 40, 0.96));
+      border-color: rgba(200, 215, 244, 0.42);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        0 0 14px rgba(247, 199, 79, 0.16),
+        inset 0 1px 4px rgba(255, 255, 255, 0.16);
+      animation: gentlePulse 3.8s ease-in-out infinite;
+    }
+    .station-node.locked .station-orb svg {
+      filter: saturate(0.55) brightness(0.86) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+      animation: iconFloatAlive 3.6s ease-in-out infinite;
+    }
+    .station-node.locked:hover .station-orb {
+      transform: scale(1.05);
     }
 
     .station-node.is-pesebre .station-orb svg {
@@ -687,6 +744,41 @@
         inset 0 2px 6px rgba(255, 250, 210, 0.5);
     }
 
+    /* Estado bloqueado hasta que llegue su fecha en diciembre */
+    .station-node.locked {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+    .station-node.locked::before {
+      opacity: 0.22;
+    }
+    .station-node.locked:hover {
+      transform: translate(-50%, -50%) scale(1.02);
+      z-index: 10;
+    }
+    .station-node.locked:hover::before {
+      transform: translateX(-50%) scale(1);
+    }
+    .station-node.locked .station-orbit {
+      display: none;
+    }
+    .station-node.locked .station-orb {
+      background: linear-gradient(145deg, rgba(24, 36, 74, 0.92), rgba(10, 17, 40, 0.96));
+      border-color: rgba(200, 215, 244, 0.34);
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        inset 0 1px 4px rgba(255, 255, 255, 0.14);
+    }
+    .station-node.locked .station-orb svg {
+      filter: grayscale(0.65) brightness(0.76) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+    .station-node.locked:hover .station-orb svg {
+      transform: none;
+    }
+    .station-node.locked.shake-locked {
+      animation: lockedShake 0.42s ease;
+    }
+
     .station-badge {
       position: absolute;
       top: -8px;
@@ -713,6 +805,12 @@
       background: linear-gradient(135deg, #fff8d6, #f59e0b);
       color: #1c1303;
       animation: spinSlow 9s linear infinite;
+    }
+    .station-node.locked .station-badge {
+      background: rgba(16, 27, 60, 0.96);
+      border-color: rgba(200, 215, 244, 0.42);
+      color: var(--text-muted);
+      font-size: 0.72rem;
     }
 
     .station-meta {
@@ -770,6 +868,42 @@
     }
     .station-node.is-pesebre .station-name {
       font-size: 1.04rem;
+    }
+    .station-node.locked .station-meta {
+      background: rgba(10, 18, 44, 0.86);
+      border-color: rgba(200, 215, 244, 0.28);
+      border-bottom-color: rgba(200, 215, 244, 0.4);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.44);
+    }
+    .station-node.locked .station-date {
+      background: rgba(200, 215, 244, 0.16);
+      color: var(--text-muted);
+      border: 1px solid rgba(200, 215, 244, 0.28);
+      box-shadow: none;
+    }
+    .station-node.locked .station-name {
+      background: linear-gradient(180deg, #e2e8f0 20%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+    }
+    .station-lock-hint {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: rgba(200, 215, 244, 0.84);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-glass.btn-locked-nav {
+      opacity: 0.62;
+      border-color: rgba(200, 215, 244, 0.3);
+      color: var(--text-muted);
+    }
+    .btn-glass.btn-locked-nav:hover {
+      background: rgba(12, 22, 54, 0.84);
+      border-color: rgba(200, 215, 244, 0.48);
+      transform: none;
     }
 
     /* ==========================================================================
@@ -1999,9 +2133,11 @@
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-7px); }
     }
-    @keyframes swayGentle {
-      0%, 100% { transform: rotate(-3.2deg); }
-      50% { transform: rotate(3.2deg); }
+    @keyframes iconFloatAlive {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      25% { transform: translateY(-4px) rotate(-4deg) scale(1.04); }
+      50% { transform: translateY(-6px) rotate(0deg) scale(1.07); }
+      75% { transform: translateY(-3px) rotate(4deg) scale(1.03); }
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
@@ -2022,6 +2158,20 @@
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(12px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes lockedShake {
+      0%, 100% { transform: translate(-50%, -50%) translateX(0); }
+      20% { transform: translate(-50%, -50%) translateX(-6px); }
+      40% { transform: translate(-50%, -50%) translateX(6px); }
+      60% { transform: translate(-50%, -50%) translateX(-4px); }
+      80% { transform: translate(-50%, -50%) translateX(4px); }
+    }
+    @keyframes lockedShakeMobile {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
     }
 
     /* ==========================================================================
@@ -2133,6 +2283,20 @@
 
       .station-node:hover {
         transform: translateY(-2px) !important;
+      }
+
+      .station-node.locked {
+        background: linear-gradient(135deg, rgba(13, 21, 48, 0.86), rgba(8, 14, 34, 0.82));
+        border-color: rgba(200, 215, 244, 0.28);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      }
+
+      .station-node.locked:hover {
+        transform: none !important;
+      }
+
+      .station-node.locked.shake-locked {
+        animation: lockedShakeMobile 0.42s ease;
       }
 
       .station-meta {
@@ -3959,6 +4123,12 @@
           this.playTone(f, 2.4, i < 2 ? 'triangle' : 'sine', 0.17, i * 0.09);
         });
       }
+
+      playLocked() {
+        if (!this.enabled) return;
+        this.playTone(260, 0.14, 'triangle', 0.12, 0);
+        this.playTone(215, 0.18, 'triangle', 0.1, 0.09);
+      }
     }
 
     const christmasAudio = new ChristmasSoundEngine();
@@ -4155,9 +4325,32 @@
     const reflectionVoice = new ReflectionVoicePlayer();
 
     /* ==========================================================================
-       4. ESTADO PERSISTENTE (LAS 9 ESTACIONES SIEMPRE ACCESIBLES)
+       4. ESTADO PERSISTENTE Y ACTIVACIÓN POR FECHA (16 AL 24 DE DICIEMBRE)
        ========================================================================== */
     const STORAGE_KEY = 'el_camino_de_belen_v2';
+
+    // Activa cada estación estrictamente a partir de su fecha correspondiente en diciembre
+    function isStationUnlocked(station, now = new Date()) {
+      const month = now.getMonth(); // 11 = diciembre
+      const day = now.getDate();
+      return month === 11 && day >= station.decemberDay;
+    }
+
+    // Mensaje claro indicando cuándo se activará la estación bloqueada
+    function getLockedMessage(station, now = new Date()) {
+      const year = now.getFullYear();
+      const target = new Date(year, 11, station.decemberDay, 0, 0, 0, 0);
+      const todayStart = new Date(year, now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const diffDays = Math.ceil((target - todayStart) / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 1) {
+        return `🔒 El Día ${station.dayNumber} se activará mañana, ${station.dateLabel}.`;
+      }
+      if (diffDays > 1) {
+        return `🔒 El Día ${station.dayNumber} se activará el ${station.dateLabel} (faltan ${diffDays} días).`;
+      }
+      return `🔒 El Día ${station.dayNumber} se activará el ${station.dateLabel}.`;
+    }
 
     function loadSavedState() {
       try {
@@ -4398,29 +4591,44 @@
       if (!layer) return;
       layer.innerHTML = '';
 
-      const completedCount = appState.completedDays.length;
+      const now = new Date();
+      const unlockedStations = STATIONS_DATA.filter((st) => isStationUnlocked(st, now));
+      const completedCount = appState.completedDays.filter((dayNum) => {
+        const st = STATIONS_DATA.find((item) => item.dayNumber === dayNum);
+        return st && isStationUnlocked(st, now);
+      }).length;
 
       const pathLit = document.getElementById('journeyPathLit');
       if (pathLit && typeof pathLit.getTotalLength === 'function') {
         const totalLen = pathLit.getTotalLength();
         pathLit.style.strokeDasharray = `${totalLen}`;
-        const ratio = completedCount === 0 ? 0.05 : Math.min(1, completedCount / 9);
+        const ratio =
+          unlockedStations.length === 0
+            ? 0.01
+            : completedCount === 0
+            ? 0.05
+            : Math.min(1, completedCount / 9);
         pathLit.style.strokeDashoffset = `${totalLen * (1 - ratio)}`;
       }
 
-      const nextPending = STATIONS_DATA.find((st) => !appState.completedDays.includes(st.dayNumber));
+      // Solo destaca como estación actual la primera desbloqueada y aún pendiente
+      const nextPending = STATIONS_DATA.find(
+        (st) => isStationUnlocked(st, now) && !appState.completedDays.includes(st.dayNumber)
+      );
       const recommendedDay = nextPending ? nextPending.dayNumber : null;
 
       STATIONS_DATA.forEach((station) => {
-        const isCompleted = appState.completedDays.includes(station.dayNumber);
-        const isCurrent = !isCompleted && station.dayNumber === recommendedDay;
+        const unlocked = isStationUnlocked(station, now);
+        const isCompleted = unlocked && appState.completedDays.includes(station.dayNumber);
+        const isCurrent = unlocked && !isCompleted && station.dayNumber === recommendedDay;
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('role', 'listitem');
         btn.className = 'station-node';
         if (station.dayNumber === 9) btn.classList.add('is-pesebre');
-        if (isCompleted) btn.classList.add('completed');
+        if (!unlocked) btn.classList.add('locked');
+        else if (isCompleted) btn.classList.add('completed');
         else if (isCurrent) btn.classList.add('current');
 
         btn.style.setProperty('--node-c1', station.theme.c1);
@@ -4429,9 +4637,15 @@
 
         btn.style.left = `${station.pos.x}%`;
         btn.style.top = `${station.pos.y}%`;
-        btn.setAttribute('aria-label', `Día ${station.dayNumber}, ${station.dateLabel}: ${station.title}`);
+        btn.setAttribute(
+          'aria-label',
+          unlocked
+            ? `Día ${station.dayNumber}, ${station.dateLabel}: ${station.title}`
+            : `Día ${station.dayNumber}, ${station.dateLabel}: ${station.title}. Bloqueado hasta el ${station.dateLabel}`
+        );
+        btn.setAttribute('aria-disabled', unlocked ? 'false' : 'true');
 
-        const badgeContent = isCompleted ? '✓' : isCurrent ? '✦' : station.dayNumber;
+        const badgeContent = !unlocked ? '🔒' : isCompleted ? '✓' : isCurrent ? '✦' : station.dayNumber;
 
         btn.innerHTML = `
           <div class="station-orb">
@@ -4440,13 +4654,22 @@
             <span class="station-badge">${badgeContent}</span>
           </div>
           <div class="station-meta">
-            <span class="station-date">✦ Día ${station.dayNumber} · ${station.shortDate}</span>
+            <span class="station-date">${unlocked ? '✦' : '🔒'} Día ${station.dayNumber} · ${station.shortDate}</span>
             <span class="station-name">${station.title}</span>
+            ${!unlocked ? `<span class="station-lock-hint">Se activa el ${station.shortDate}</span>` : ''}
           </div>
         `;
 
         btn.addEventListener('click', () => {
           christmasAudio.startOnUserGesture();
+          if (!isStationUnlocked(station)) {
+            christmasAudio.playLocked();
+            btn.classList.remove('shake-locked');
+            void btn.offsetWidth;
+            btn.classList.add('shake-locked');
+            showToast(getLockedMessage(station));
+            return;
+          }
           christmasAudio.playBellChime(station.dayNumber - 1);
           const rect = btn.getBoundingClientRect();
           emitSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
@@ -4475,6 +4698,12 @@
     function openStation(dayNumber) {
       const station = STATIONS_DATA.find((s) => s.dayNumber === dayNumber);
       if (!station) return;
+
+      // Seguridad: impide abrir estaciones cuya fecha aún no ha llegado
+      if (!isStationUnlocked(station)) {
+        showToast(getLockedMessage(station));
+        return;
+      }
 
       stopContemplationTimer();
       appState.activeDayNumber = dayNumber;
@@ -4510,28 +4739,42 @@
       document.getElementById('stationThemeTag').textContent = station.tag.replace(/^✦\s*/, '');
       document.getElementById('stationReflection').textContent = station.reflection;
       document.getElementById('stationQuestion').textContent = station.question;
+      document.getElementById('gestureIconBadge').textContent = station.gestureIcon || '🕯️';
+      document.getElementById('stationGestureDesc').textContent = station.gesture;
 
       const questionInput = document.getElementById('stationQuestionAnswer');
-      const questionBadge = document.getElementById('questionSavedBadge');
+      const savedBadge = document.getElementById('questionSavedBadge');
       if (questionInput) {
         const savedAnswer = appState.questionAnswers[dayNumber] || '';
         questionInput.value = savedAnswer;
-        if (questionBadge) {
-          questionBadge.classList.toggle('visible', savedAnswer.trim().length > 0);
+        if (savedBadge) {
+          savedBadge.classList.toggle('visible', savedAnswer.trim().length > 0);
         }
       }
 
-      document.getElementById('gestureIconBadge').textContent = station.gestureIcon;
-      document.getElementById('stationGestureDesc').textContent = station.gesture;
-
-      // Taller interactivo creativo específico del día
       renderStationInteraction(station);
 
-      // Navegación entre días
+      // Navegación entre días respetando el desbloqueo por fecha
       const prevBtn = document.getElementById('prevStationBtn');
       const nextBtn = document.getElementById('nextStationBtn');
-      prevBtn.disabled = dayNumber <= 1;
-      nextBtn.disabled = dayNumber >= 9;
+      const prevStation = STATIONS_DATA.find((s) => s.dayNumber === dayNumber - 1);
+      const nextStation = STATIONS_DATA.find((s) => s.dayNumber === dayNumber + 1);
+
+      prevBtn.disabled = !prevStation || !isStationUnlocked(prevStation);
+
+      if (!nextStation) {
+        nextBtn.disabled = true;
+        nextBtn.classList.remove('btn-locked-nav');
+        nextBtn.textContent = 'Siguiente día →';
+      } else if (!isStationUnlocked(nextStation)) {
+        nextBtn.disabled = false;
+        nextBtn.classList.add('btn-locked-nav');
+        nextBtn.textContent = `🔒 ${nextStation.shortDate}`;
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('btn-locked-nav');
+        nextBtn.textContent = 'Siguiente día →';
+      }
 
       updateCompleteButtonUI(dayNumber);
       const scrollAreaEl = document.getElementById('stationScrollArea');
@@ -5051,6 +5294,8 @@
 
       onClick('prevStationBtn', () => {
         if (appState.activeDayNumber > 1) {
+          const prevStation = STATIONS_DATA.find((s) => s.dayNumber === appState.activeDayNumber - 1);
+          if (!prevStation || !isStationUnlocked(prevStation)) return;
           christmasAudio.playBellChime(appState.activeDayNumber - 2);
           openStation(appState.activeDayNumber - 1);
         }
@@ -5058,6 +5303,13 @@
 
       onClick('nextStationBtn', () => {
         if (appState.activeDayNumber < 9) {
+          const nextStation = STATIONS_DATA.find((s) => s.dayNumber === appState.activeDayNumber + 1);
+          if (!nextStation) return;
+          if (!isStationUnlocked(nextStation)) {
+            christmasAudio.playLocked();
+            showToast(getLockedMessage(nextStation));
+            return;
+          }
           christmasAudio.playBellChime(appState.activeDayNumber);
           openStation(appState.activeDayNumber + 1);
         }
@@ -5124,13 +5376,36 @@
       window.addEventListener('resize', resizeSkyCanvas);
     }
 
+    // Verifica automáticamente el cambio de día (a medianoche) para desbloquear la nueva estación en vivo
+    let lastCheckedDateKey = '';
+    function checkCalendarRefresh() {
+      const now = new Date();
+      const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+      if (key !== lastCheckedDateKey) {
+        lastCheckedDateKey = key;
+        renderJourneyMap();
+        if (appState.currentView === 'stationView') {
+          const active = STATIONS_DATA.find((s) => s.dayNumber === appState.activeDayNumber);
+          if (active && isStationUnlocked(active)) {
+            openStation(active.dayNumber);
+          } else {
+            switchView('journeyView');
+          }
+        }
+      }
+    }
+
     // Arranque seguro al cargar la página
     window.onload = function () {
       resizeSkyCanvas();
       animateSky();
       bindEvents();
-      renderJourneyMap();
+      checkCalendarRefresh();
       updateMusicButtons();
+      setInterval(checkCalendarRefresh, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) checkCalendarRefresh();
+      });
     };
   </script>
 </body>

@@ -225,12 +225,124 @@
 
     .bethlehem-star-wrapper {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 152px;
+      height: 152px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .star-aura {
+      position: absolute;
+      inset: -52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 240, 172, 0.72) 0%, rgba(247, 199, 79, 0.3) 40%, rgba(236, 72, 153, 0.1) 64%, transparent 76%);
+      animation: pulseAura 4.2s ease-in-out infinite;
+    }
+
+    .star-beam {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 480px;
+      background: linear-gradient(180deg, rgba(255, 238, 168, 0.44) 0%, rgba(247, 199, 79, 0.12) 48%, transparent 100%);
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+      pointer-events: none;
+      animation: shimmerBeam 5s ease-in-out infinite;
+    }
+
+    .star-svg {
+      position: relative;
+      z-index: 2;
+      width: 142px;
+      height: 142px;
+      filter: drop-shadow(0 0 30px rgba(255, 224, 130, 0.96));
+      animation: floatStar 4.5s ease-in-out infinite;
+    }
+
+    .star-rays-spin {
+      transform-origin: center;
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .advent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      margin-bottom: 10px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, rgba(247, 199, 79, 0.22), rgba(168, 85, 247, 0.24));
+      border: 1px solid rgba(255, 230, 145, 0.48);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Título de El Camino de Belén grande, imponente y luminoso */
+    .title-3d {
+      font-size: clamp(3.4rem, 8.6vw, 6.9rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.028em;
+      margin-bottom: 14px;
+      padding: 0 8px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff4bf 36%, #f9c74f 72%, #e6821c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter:
+        drop-shadow(0 3px 0 #ab6210)
+        drop-shadow(0 6px 0 #6e3807)
+        drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72))
+        drop-shadow(0 0 46px rgba(247, 199, 79, 0.56));
+      animation: fadeSlideUp 0.9s ease forwards;
+    }
+
+    .welcome-subtitle {
+      font-size: clamp(0.98rem, 1.55vw, 1.2rem);
+      font-weight: 400;
+      color: var(--warm-cream);
+      max-width: 650px;
+      line-height: 1.58;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .btn-primary-gold {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 40px;
+      border-radius: var(--radius-pill);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #211303;
+      background: linear-gradient(135deg, #fff5c2 0%, #f9ca52 46%, #e88e25 100%);
+      box-shadow:
+        0 12px 34px rgba(247, 199, 79, 0.54),
+        0 4px 0 #9f5b10,
+        inset 0 1px 2px rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    /* Botón de bienvenida un poco más delicado y compacto para dar protagonismo al título y la estrella */
+    #startJourneyBtn {
+      padding: 11px 26px;
+      font-size: 0.92rem;
+      gap: 8px;
+      box-shadow:
+        0 10px 26px rgba(247, 199, 79, 0.46),
+        0 3px 0 #9f5b10,
+        inset 0 1px 2px rgba(255, 255, 255, 0.92);
     }
 
     .star-aura {
@@ -1437,6 +1549,93 @@
       color: rgba(255, 249, 235, 0.66);
     }
 
+    /* Eco luminoso que aparece al responder la pregunta o realizar el gesto */
+    .response-echo-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 0 solid transparent;
+      transform: translateY(8px) scale(0.98);
+      pointer-events: none;
+      transition:
+        max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s ease,
+        margin-top 0.38s ease,
+        padding 0.38s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .response-echo-card.revealed {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid rgba(255, 243, 184, 0.62);
+      background: linear-gradient(135deg, rgba(255, 243, 184, 0.18), rgba(10, 20, 52, 0.72));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28), 0 0 18px var(--st-glow);
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .response-echo-card.gesture-echo.revealed {
+      border-color: rgba(110, 231, 183, 0.68);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(255, 243, 184, 0.12), rgba(10, 20, 52, 0.8));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 18px rgba(52, 211, 153, 0.28);
+    }
+
+    .echo-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fff5c4, var(--st-c1));
+      color: #1c1203;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px var(--st-glow);
+    }
+
+    .response-echo-card.gesture-echo .echo-icon {
+      background: linear-gradient(135deg, #a7f3d0, #34d399);
+      color: #052e1e;
+      box-shadow: 0 4px 12px rgba(52, 211, 153, 0.42);
+    }
+
+    .echo-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .echo-title {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    .response-echo-card.gesture-echo .echo-title {
+      color: #a7f3d0;
+    }
+
+    .echo-text {
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--warm-white);
+    }
+
     /* 3. GESTO DEL DÍA: TALLER CREATIVO INTERACTIVO */
     .gesture-atelier {
       position: relative;
@@ -1723,6 +1922,115 @@
       color: var(--gold-bright);
     }
 
+    /* Oración del día (estilo contemplativo Rezando Voy / Olaizola) */
+    .prayer-day-card {
+      grid-column: 1 / -1;
+      position: relative;
+      padding: 22px 26px 20px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 90% 14%, var(--st-glow), transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(255, 240, 175, 0.14), transparent 50%),
+        linear-gradient(155deg, rgba(22, 30, 74, 0.92) 0%, rgba(12, 18, 48, 0.96) 100%);
+      border: 1.5px solid rgba(255, 236, 170, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 248, 214, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .prayer-day-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #fff3b8, var(--st-c1), var(--st-c3));
+    }
+
+    .prayer-day-card::after {
+      content: '✦';
+      position: absolute;
+      right: 20px;
+      top: 12px;
+      font-size: 3.4rem;
+      color: var(--gold-bright);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .prayer-card-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .prayer-icon-halo {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 243, 184, 0.24), var(--st-surface));
+      border: 1.5px solid rgba(255, 232, 150, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3), 0 0 18px var(--st-glow);
+    }
+
+    .prayer-eyebrow {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold-bright);
+      margin-bottom: 2px;
+    }
+
+    .prayer-title {
+      font-size: clamp(1.06rem, 1.55vw, 1.24rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .prayer-body {
+      font-size: clamp(0.94rem, 1.22vw, 1.02rem);
+      line-height: 1.82;
+      color: var(--warm-cream);
+      white-space: pre-line;
+      font-style: italic;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: rgba(6, 12, 32, 0.44);
+      border: 1px solid rgba(255, 240, 185, 0.16);
+    }
+
+    .prayer-footer-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prayer-whisper {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .prayer-amen {
+      font-size: 0.94rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--gold-bright);
+      letter-spacing: 0.04em;
+    }
+
     /* Invitación a la Novena de Navidad al final de cada día */
     .novena-invite-card {
       grid-column: 1 / -1;
@@ -1962,26 +2270,114 @@
       text-align: left;
     }
 
-    /* Barra inferior fija de navegación y cierre del día */
+    /* Cierre del día: broche final con el botón Iluminar esta estación */
+    .day-closing-card {
+      grid-column: 1 / -1;
+      position: relative;
+      margin-top: 4px;
+      padding: 24px 22px 26px;
+      border-radius: 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 50% 0%, var(--st-glow), transparent 62%),
+        linear-gradient(160deg, rgba(19, 32, 76, 0.94) 0%, rgba(9, 16, 40, 0.98) 100%);
+      border: 2px solid rgba(255, 232, 150, 0.56);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44), 0 0 32px var(--st-surface);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .day-closing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--st-c1), #fff5c4, var(--st-c3), transparent);
+    }
+
+    .day-closing-card.is-completed {
+      border-color: rgba(110, 231, 183, 0.7);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.32), transparent 64%),
+        linear-gradient(160deg, rgba(12, 46, 48, 0.94) 0%, rgba(8, 22, 42, 0.98) 100%);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.44), 0 0 28px rgba(16, 185, 129, 0.28);
+    }
+
+    .closing-star-orb {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      background: linear-gradient(135deg, #fff7cc, var(--st-c1), var(--st-c3));
+      color: #1c1203;
+      box-shadow: 0 0 28px var(--st-glow), 0 8px 20px rgba(0, 0, 0, 0.4);
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    .day-closing-card.is-completed .closing-star-orb {
+      background: linear-gradient(135deg, #d1fae5, #34d399, #059669);
+      color: #052e1e;
+      box-shadow: 0 0 28px rgba(52, 211, 153, 0.56);
+    }
+
+    .closing-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-bright);
+    }
+
+    .closing-title {
+      font-size: clamp(1.18rem, 1.9vw, 1.5rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.24;
+    }
+
+    .closing-desc {
+      font-size: 0.88rem;
+      color: var(--warm-cream);
+      max-width: 560px;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+
+    .btn-closing-action {
+      padding: 15px 34px;
+      font-size: 1rem;
+      min-width: 260px;
+    }
+
+    /* Barra inferior compacta para navegar entre días */
     .station-actions-bar {
       flex-shrink: 0;
-      padding: 12px 28px;
+      padding: 10px 28px;
       background: rgba(8, 15, 38, 0.92);
       border-top: 1px solid rgba(255, 232, 150, 0.22);
       backdrop-filter: blur(12px);
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 12px;
-      flex-wrap: wrap;
       z-index: 8;
     }
 
     .station-nav-group {
+      width: 100%;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .btn-complete-day {
@@ -1989,18 +2385,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 24px;
+      padding: 13px 28px;
       border-radius: var(--radius-pill);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: #1b1204;
       background: linear-gradient(135deg, #fff5c4, var(--st-c1), var(--st-c3));
-      box-shadow: 0 8px 24px var(--st-glow);
+      box-shadow: 0 10px 28px var(--st-glow);
       transition: var(--transition-smooth);
     }
     .btn-complete-day:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 30px var(--st-glow);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 34px var(--st-glow);
     }
     .btn-complete-day.is-done {
       background: linear-gradient(135deg, #34d399, #16654e);
@@ -2501,8 +2897,101 @@
         font-size: 0.92rem;
       }
 
+      .prayer-day-card {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+
+      .prayer-body {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        line-height: 1.76;
+      }
+
+      .day-closing-card {
+        padding: 20px 16px 22px;
+        border-radius: 22px;
+      }
+
+      .btn-closing-action {
+        width: 100%;
+        min-width: 0;
+        padding: 14px 20px;
+        font-size: 0.96rem;
+      }
+
       .btn-mobile-full {
         width: 100%;
+      }
+
+      /* Barra inferior compacta para navegar entre días en celular */
+      .station-actions-bar {
+        padding: 9px 14px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .station-nav-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .station-nav-group .btn-glass {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.82rem;
+      }
+
+      .toast-container {
+        bottom: calc(82px + env(safe-area-inset-bottom));
+      }
+    }
+
+    @media (max-width: 560px) {
+      #welcomeView {
+        padding: calc(16px + env(safe-area-inset-top)) 18px 0;
+      }
+
+      .welcome-ornaments .left-2,
+      .welcome-ornaments .right-2 {
+        display: none;
+      }
+
+      .welcome-center {
+        padding-bottom: 94px;
+      }
+
+      .bethlehem-star-wrapper {
+        width: 126px;
+        height: 126px;
+      }
+
+      .star-svg {
+        width: 116px;
+        height: 116px;
+      }
+
+      .title-3d {
+        font-size: clamp(3rem, 12.8vw, 4.2rem);
+      }
+
+      .welcome-subtitle {
+        font-size: 0.94rem;
+        margin-bottom: 18px;
+      }
+
+      .btn-primary-gold {
+        width: 100%;
+        max-width: 320px;
+        padding: 15px 24px;
+        font-size: 1rem;
+      }
+
+      #startJourneyBtn {
+        width: auto;
+        min-width: 215px;
+        max-width: 260px;
+        padding: 11px 22px;
+        font-size: 0.9rem;
       }
 
       /* Barra inferior cómoda en la zona del pulgar */
@@ -3351,6 +3840,14 @@
                     placeholder="Escribe aquí lo que resuena en tu corazón..."
                   ></textarea>
                 </div>
+                <!-- Eco que aparece al responder la pregunta -->
+                <div class="response-echo-card" id="questionEchoCard" aria-live="polite">
+                  <span class="echo-icon" aria-hidden="true">✨</span>
+                  <div class="echo-copy">
+                    <strong class="echo-title">Eco en tu corazón</strong>
+                    <p class="echo-text" id="questionEchoText"></p>
+                  </div>
+                </div>
               </article>
             </div>
 
@@ -3365,8 +3862,32 @@
                   </div>
                 </div>
                 <div id="stationInteractiveArea"></div>
+                <!-- Luz que aparece al realizar el gesto del día -->
+                <div class="response-echo-card gesture-echo" id="gestureEchoCard" aria-live="polite">
+                  <span class="echo-icon" aria-hidden="true">🕯️</span>
+                  <div class="echo-copy">
+                    <strong class="echo-title">¡Gesto acogido!</strong>
+                    <p class="echo-text" id="gestureEchoText"></p>
+                  </div>
+                </div>
               </article>
             </div>
+
+            <!-- Oración del día al estilo contemplativo de Rezando Voy / Olaizola (antes de la Novena) -->
+            <article class="prayer-day-card" aria-label="Oración del día">
+              <div class="prayer-card-head">
+                <div class="prayer-icon-halo" aria-hidden="true">🙏</div>
+                <div>
+                  <span class="prayer-eyebrow">✦ Oración del día</span>
+                  <h3 class="prayer-title" id="stationPrayerTitle">Para rezar despacio</h3>
+                </div>
+              </div>
+              <p class="prayer-body" id="stationPrayerText"></p>
+              <div class="prayer-footer-line">
+                <span class="prayer-whisper">Respira hondo y haz tuya esta oración antes de rezar la Novena.</span>
+                <span class="prayer-amen">Amén.</span>
+              </div>
+            </article>
 
             <!-- Invitación a realizar la Novena de Navidad al final de cada día -->
             <aside class="novena-invite-card" aria-label="Invitación a la Novena de Navidad">
@@ -3426,18 +3947,28 @@
                 <span aria-hidden="true">↗</span>
               </a>
             </aside>
+
+            <!-- Cierre de la jornada: el botón de Iluminar esta estación culmina cada día -->
+            <section class="day-closing-card" id="dayClosingCard" aria-label="Cierre del día">
+              <div class="closing-star-orb" id="closingStarOrb" aria-hidden="true">✨</div>
+              <span class="closing-eyebrow" id="closingEyebrow">✦ Final de este día</span>
+              <h3 class="closing-title" id="closingTitle">Cierra este paso iluminando tu camino</h3>
+              <p class="closing-desc" id="closingDesc">
+                Al terminar tu reflexión, gesto y oración, enciende esta luz para marcar este día en tu recorrido hacia Belén.
+              </p>
+              <button class="btn-complete-day btn-closing-action" id="completeStationBtn" type="button">
+                <span>✨ Iluminar esta estación</span>
+              </button>
+            </section>
           </div>
         </div>
 
-        <!-- Barra inferior fija en celular para fácil acceso con el pulgar -->
+        <!-- Barra inferior discreta para navegar entre días -->
         <footer class="station-actions-bar">
           <div class="station-nav-group">
             <button class="btn-glass" id="prevStationBtn" type="button">← Día anterior</button>
             <button class="btn-glass" id="nextStationBtn" type="button">Siguiente día →</button>
           </div>
-          <button class="btn-complete-day" id="completeStationBtn" type="button">
-            <span>✨ Iluminar esta estación</span>
-          </button>
         </footer>
       </div>
     </section>
@@ -3653,6 +4184,11 @@
           'El camino de Belén comienza con un sí. Antes de que María llevara a Jesús en su vientre, acogió la Palabra de Dios en su vida. Toda experiencia de fe comienza con la disponibilidad.',
         question: '¿A qué quiero decirle sí a Dios en esta Navidad?',
         gesture: 'Escribir una intención (carta) que acompañe los nueve días.',
+        questionEcho: 'Tu «sí» es el primer destello de Belén. Dios ya camina contigo en esta intención.',
+        gestureEcho: 'Has puesto tu carta en manos de Dios. Esta intención acompañará e iluminará tus nueve días.',
+        prayerTitle: 'Señor, enséñame a decir que sí',
+        prayer:
+          'Señor, hoy me detengo antes de dar el primer paso.\nLlego con mis prisas, con mis planes a medias\ny con ganas sinceras de que esta Navidad no pase de largo.\n\nNo tengo todo resuelto, como tampoco lo tenía María,\npero quiero abrirte la puerta de lo que soy.\nHaz que tu Palabra encuentre casa en mi vida cotidiana\ny regálame un corazón disponible para decirte: aquí estoy.',
         iconType: 'star',
         theme: {
           c1: '#fde047',
@@ -3678,6 +4214,11 @@
           'José descubre que los caminos de Dios no siempre coinciden con sus propios proyectos. La fe no consiste en tener todas las respuestas, sino en confiar en quien nos llama.',
         question: '¿Qué situación de mi vida necesito confiarle a Dios?',
         gesture: 'Identificar un temor y convertirlo en una breve oración de confianza.',
+        questionEcho: 'Lo que confías a Dios deja de ser una carga solitaria para convertirse en camino acompañado.',
+        gestureEcho: 'Tu temor se ha transformado en oración. La luz serena de la confianza ya brilla en tu noche.',
+        prayerTitle: 'En tus manos pongo lo que no entiendo',
+        prayer:
+          'Señor, tú conoces los miedos que no siempre digo en voz alta\ny los planes que se desordenan sin avisarme.\n\nComo a José en medio de la noche,\nsusúrrame hoy al oído: «No temas».\nNo te pido ver el mapa completo;\nsolo te pido sentir tu mano firme al dar el siguiente paso\ny aprender a descansar en tu promesa.',
         iconType: 'lantern',
         theme: {
           c1: '#fdba74',
@@ -3703,6 +4244,11 @@
           'María, portadora de Jesús, no se encierra en su propia experiencia. Sale al encuentro de Isabel. Quien acoge a Cristo está llamado a llevar su presencia a los demás.',
         question: '¿Quién necesita hoy que yo salga de mí mismo?',
         gesture: 'Hacer una obra de caridad con alguien que lo necesite.',
+        questionEcho: 'Mirar hacia el otro con ternura ya es comenzar a llevar a Jesús más allá de ti.',
+        gestureEcho: '¡Hermosa semilla de caridad! Donde hay un gesto concreto de amor, ahí empieza a nacer Navidad.',
+        prayerTitle: 'Sácame de mí mismo, Señor',
+        prayer:
+          'Jesús, cuando te dejo entrar de verdad,\ndescubro que la fe no se guarda en silencio ni en soledad.\n\nQuítame la tentación de encerrarme en mis pequeñas prisas\ny dame los pasos ligeros de María camino a la montaña.\nEnséñame a mirar con ternura a quien hoy necesita una palabra,\nun rato de escucha o un gesto sencillo\nque le recuerde que no está solo.',
         iconType: 'heart',
         theme: {
           c1: '#fda4af',
@@ -3728,6 +4274,11 @@
           'María reconoce la acción de Dios en su historia y proclama su misericordia hacia los pequeños. La gratitud cristiana no ignora las dificultades, sino que descubre la presencia de Dios en medio de ellas.',
         question: '¿Qué maravillas de Dios he dejado de reconocer?',
         gesture: 'Mi pequeño Magníficat. Escribir tres motivos para agradecer.',
+        questionEcho: 'Reconocer lo recibido abre los ojos del alma para ver a Dios presente en lo cotidiano.',
+        gestureEcho: 'Tus estrellas de gratitud ya brillan en el cielo de tu propio Magníficat.',
+        prayerTitle: 'Gracias por lo pequeño y lo grande',
+        prayer:
+          'Señor, a veces el cansancio y la rutina me vuelven distraído\ny dejo pasar tus regalos sin darme cuenta.\n\nHoy quiero detenerme a mirar mi historia con ojos agradecidos.\nGracias por las personas que me sostienen,\npor las veces que me levantaste sin hacer ruido\ny por seguir haciendo obras grandes en lo pequeño de mi vida.\nQue mi corazón cante hoy su propio Magníficat.',
         iconType: 'gift',
         theme: {
           c1: '#d8b4fe',
@@ -3753,6 +4304,11 @@
           'Dios se hace presente en una historia marcada por desplazamientos, incertidumbres y dificultades. María y José nos recuerdan que la fe también se vive en los caminos imperfectos de nuestra existencia.',
         question: '¿Qué paso he estado aplazando en mi vida?',
         gesture: 'Realizar una pequeña acción que se ha venido postergando.',
+        questionEcho: 'Nombrar con sinceridad ese paso pendiente es ya el primer acto de valentía.',
+        gestureEcho: '¡Paso en marcha! Dios bendice cada pequeño comienzo hecho con amor y decisión.',
+        prayerTitle: 'Contigo en los caminos imperfectos',
+        prayer:
+          'Señor, cuántas veces espero el momento perfecto para empezar\ny se me escapa la vida postergando lo importante.\n\nTú elegiste nacer en medio de un viaje incómodo,\nentre polvo, cansancio e incertidumbre.\nRecuérdame que no hace falta tenerlo todo perfecto para caminar contigo.\nDame hoy valentía para dar ese pequeño paso pendiente\nsabiendo que tú vas delante abriendo brecha.',
         iconType: 'candle',
         theme: {
           c1: '#5eead4',
@@ -3778,6 +4334,11 @@
           'La paradoja de la Navidad es que Dios viene a habitar entre nosotros y puede encontrarse con una humanidad que no tiene espacio para recibirlo. Podemos tener una agenda llena de Navidad y un corazón vacío de Cristo.',
         question: 'Si Jesús llegara hoy a mi vida, ¿encontraría lugar?',
         gesture: 'Renunciar a una distracción y dedicar ese tiempo a la oración.',
+        questionEcho: 'Hacerte esta pregunta con verdad ya abre una rendija por donde entra su paz.',
+        gestureEcho: 'Al soltar una distracción, le has preparado un rincón sereno y habitado a Jesús.',
+        prayerTitle: 'Haz sitio en mi posada, Señor',
+        prayer:
+          'Jesús, perdóname las veces que lleno diciembre de luces y pendientes\ny te dejo esperando en la puerta, sin espacio.\n\nHoy quiero bajar el volumen de lo que me dispersa,\nvaciar un rincón de mi agenda y de mi alma\npara que no tengas que seguir de largo.\nEntra despacio, quédate conmigo;\nmi corazón sencillo quiere ser tu casa en esta Navidad.',
         iconType: 'tree',
         theme: {
           c1: '#86efac',
@@ -3803,6 +4364,11 @@
           'La primera noticia del nacimiento, en el relato de Lucas, llega a unos pastores en medio de su jornada ordinaria. Dios sorprende desde lo cotidiano y anuncia una alegría que no depende de las circunstancias.',
         question: '¿He perdido la capacidad de reconocer la novedad de Dios?',
         gesture: 'Compartir una palabra de esperanza con otra persona.',
+        questionEcho: 'Un corazón atento siempre descubre brotes nuevos donde otros solo ven rutina.',
+        gestureEcho: 'Tu palabra de esperanza es una pequeña estrella lista para alegrar la jornada de alguien más.',
+        prayerTitle: 'Devuélveme la capacidad de asombro',
+        prayer:
+          'Señor de las sorpresas buenas,\ntú no buscaste palacios ni grandes escenarios:\nfuiste al encuentro de unos pastores en su noche de siempre.\n\nDespierta en mí el asombro que a veces se duerme por la costumbre.\nAyúdame a descubrir tu alegría escondida en lo cotidiano\ny haz de mis palabras un pequeño anuncio de esperanza\npara alguien que hoy necesite volver a sonreír.',
         iconType: 'bell',
         theme: {
           c1: '#f9a8d4',
@@ -3828,6 +4394,11 @@
           'Los pastores no se conformaron con escuchar el anuncio. Se pusieron en camino para encontrarse con Jesús. La fe cristiana no se agota en conocer algo sobre Dios: está llamada a convertirse en encuentro personal con Él.',
         question: '¿Conozco cosas de Jesús o cultivo una relación con Él?',
         gesture: 'Contemplar durante dos minutos una imagen del pesebre y dialogar con Jesús.',
+        questionEcho: 'El deseo sincero de conocerle de cerca ya es oración que toca su corazón.',
+        gestureEcho: 'Este silencio contemplativo junto al pesebre ha dispuesto tu alma para la Nochebuena.',
+        prayerTitle: 'Quiero encontrarte, no solo oír hablar de ti',
+        prayer:
+          'Jesús, ya estamos casi a las puertas de Belén.\nNo quiero conformarme con saber cosas sobre ti\nni repetir frases aprendidas de memoria.\n\nComo los pastores, quiero acercarme al pesebre,\nquedarme un momento en silencio mirándote\ny dejarme mirar por tu ternura.\nHáblame en lo hondo, Señor,\ny convierte esta espera en un encuentro verdadero contigo.',
         iconType: 'lamb',
         theme: {
           c1: '#7dd3fc',
@@ -3853,6 +4424,11 @@
           'En Belén, Dios no permanece distante de la humanidad. Asume nuestra condición humana y se hace cercano, vulnerable y pequeño. La Navidad es la celebración de un Dios que viene a nuestro encuentro.',
         question: '¿Qué cambiaría en mi manera de vivir si acogiera verdaderamente a Jesús?',
         gesture: 'Formular un compromiso concreto que prolongue la Navidad en la vida cotidiana.',
+        questionEcho: 'Acoger a Jesús transforma la mirada y hace que la Navidad continúe viva cada día.',
+        gestureEcho: 'Tu compromiso prolongará la luz de Belén mucho más allá de esta Nochebuena.',
+        prayerTitle: 'Bienvenido a mi vida, Dios hecho cercanía',
+        prayer:
+          'Señor Jesús, al fin hemos llegado a Belén.\nQué misterio tan grande el tuyo:\nhacerte pequeño, cercano y frágil para caminar a nuestra altura.\n\nHoy te acojo con todo lo que soy y con todos los que amo.\nNace en mi hogar, en mis decisiones y en mi manera de mirar a los demás.\nQue cuando se apaguen las luces de diciembre,\ntu amor siga encendido en mis manos cada día del año.',
         iconType: 'manger',
         theme: {
           c1: '#ffe066',
@@ -4871,6 +5447,12 @@
       document.getElementById('gestureIconBadge').textContent = station.gestureIcon || '🕯️';
       document.getElementById('stationGestureDesc').textContent = station.gesture;
 
+      // Oración del día (antes de la Novena)
+      const prayerTitleEl = document.getElementById('stationPrayerTitle');
+      const prayerTextEl = document.getElementById('stationPrayerText');
+      if (prayerTitleEl) prayerTitleEl.textContent = station.prayerTitle || 'Para rezar despacio';
+      if (prayerTextEl) prayerTextEl.textContent = station.prayer || '';
+
       const questionInput = document.getElementById('stationQuestionAnswer');
       const savedBadge = document.getElementById('questionSavedBadge');
       if (questionInput) {
@@ -4882,6 +5464,8 @@
       }
 
       renderStationInteraction(station);
+      updateQuestionEcho(dayNumber, false);
+      updateGestureEcho(dayNumber, false);
       updateRaffleCards(dayNumber);
 
       // Navegación entre días respetando el desbloqueo por fecha
@@ -4918,17 +5502,110 @@
 
     function updateCompleteButtonUI(dayNumber) {
       const btn = document.getElementById('completeStationBtn');
+      const card = document.getElementById('dayClosingCard');
+      const orb = document.getElementById('closingStarOrb');
+      const eyebrow = document.getElementById('closingEyebrow');
+      const title = document.getElementById('closingTitle');
+      const desc = document.getElementById('closingDesc');
       if (!btn) return;
+
       const isDone = appState.completedDays.includes(dayNumber);
       btn.classList.toggle('is-done', isDone);
+      if (card) card.classList.toggle('is-completed', isDone);
+      if (orb) orb.textContent = isDone ? '🌟' : '✨';
+
       if (dayNumber === 9) {
+        if (eyebrow) eyebrow.textContent = isDone ? '✦ Camino completado' : '✦ Cierre de Nochebuena';
+        if (title) title.textContent = isDone ? '¡Has llegado a Belén!' : 'Culmina tu camino en el Pesebre';
+        if (desc) {
+          desc.textContent = isDone
+            ? 'Tu recorrido de nueve días brilla por completo. Puedes entrar nuevamente a contemplar el Pesebre.'
+            : 'Al terminar tu oración y compromiso de hoy, enciende la última luz para entrar al Pesebre de Belén.';
+        }
         btn.innerHTML = isDone
           ? '<span>🌟 Guardar y entrar al Pesebre</span>'
           : '<span>🌟 Acoger a Jesús y llegar a Belén</span>';
       } else {
+        if (eyebrow) eyebrow.textContent = isDone ? `✦ Día ${dayNumber} iluminado` : `✦ Final del Día ${dayNumber}`;
+        if (title) {
+          title.textContent = isDone
+            ? '¡Esta estación ya brilla en tu camino!'
+            : 'Cierra este paso iluminando tu camino';
+        }
+        if (desc) {
+          desc.textContent = isDone
+            ? 'Tu paso de hoy quedó guardado con luz. Puedes volver a actualizar tus notas cuando desees.'
+            : 'Al terminar tu reflexión, gesto y oración, enciende esta luz para marcar este día en tu recorrido hacia Belén.';
+        }
         btn.innerHTML = isDone
-          ? '<span>✓ Estación iluminada · Guardar</span>'
+          ? '<span>✓ Estación iluminada · Guardar cambios</span>'
           : '<span>✨ Iluminar esta estación</span>';
+      }
+    }
+
+    // Evalúa si el usuario ya respondió el gesto del día para revelar el mensaje luminoso
+    function hasGestureProgress(dayNumber) {
+      const resp = appState.responses[dayNumber];
+      if (!resp) return false;
+      switch (dayNumber) {
+        case 1:
+        case 5:
+        case 9:
+          return Boolean(resp.text && resp.text.trim().length >= 3);
+        case 2:
+          return Boolean(
+            (resp.fear && resp.fear.trim().length >= 2) ||
+            (resp.prayer && resp.prayer.trim().length >= 3)
+          );
+        case 3:
+          return Boolean(resp.choice) || Boolean(resp.custom && resp.custom.trim().length >= 3);
+        case 4:
+          return Array.isArray(resp.items) && resp.items.some((v) => v && v.trim().length >= 2);
+        case 6:
+          return Array.isArray(resp.released) && resp.released.length > 0;
+        case 7:
+          return Boolean(resp.interacted || (resp.text && resp.text.trim().length >= 3));
+        case 8:
+          return Boolean(resp.completedTimer || resp.startedTimer || (resp.text && resp.text.trim().length >= 3));
+        default:
+          return false;
+      }
+    }
+
+    function updateQuestionEcho(dayNumber, withSparkle = true) {
+      const card = document.getElementById('questionEchoCard');
+      const textEl = document.getElementById('questionEchoText');
+      const station = STATIONS_DATA.find((s) => s.dayNumber === dayNumber);
+      if (!card || !textEl || !station) return;
+
+      const ans = (appState.questionAnswers[dayNumber] || '').trim();
+      const shouldShow = ans.length >= 3;
+      const wasShown = card.classList.contains('revealed');
+
+      textEl.textContent = station.questionEcho || 'Tu palabra ya descansa en el corazón de Dios.';
+      card.classList.toggle('revealed', shouldShow);
+
+      if (shouldShow && !wasShown && withSparkle) {
+        const r = card.getBoundingClientRect();
+        emitSparkles(r.left + r.width / 2, r.top + 16, 14);
+      }
+    }
+
+    function updateGestureEcho(dayNumber, withSparkle = true) {
+      const card = document.getElementById('gestureEchoCard');
+      const textEl = document.getElementById('gestureEchoText');
+      const station = STATIONS_DATA.find((s) => s.dayNumber === dayNumber);
+      if (!card || !textEl || !station) return;
+
+      const shouldShow = hasGestureProgress(dayNumber);
+      const wasShown = card.classList.contains('revealed');
+
+      textEl.textContent = station.gestureEcho || '¡Este gesto ya enciende una luz en tu camino hacia Belén!';
+      card.classList.toggle('revealed', shouldShow);
+
+      if (shouldShow && !wasShown && withSparkle) {
+        const r = card.getBoundingClientRect();
+        emitSparkles(r.left + r.width / 2, r.top + 16, 16);
       }
     }
 
@@ -4970,6 +5647,7 @@
           area.querySelector('#day1Letter').addEventListener('input', (e) => {
             appState.responses[1] = { text: e.target.value };
             saveState();
+            updateGestureEcho(1, true);
           });
           break;
         }
@@ -5010,6 +5688,7 @@
               text: prayer ? `Confío mi temor (${fear || 'silencioso'}): «${prayer}»` : fear
             };
             saveState();
+            updateGestureEcho(2, true);
           };
           area.querySelector('#day2Fear').addEventListener('input', updateDay2);
           area.querySelector('#day2Prayer').addEventListener('input', updateDay2);
@@ -5057,6 +5736,7 @@
                 text: customVal ? `${idea} — ${customVal}` : idea
               };
               saveState();
+              updateGestureEcho(3, true);
             });
             chipsWrap.appendChild(chip);
           });
@@ -5068,6 +5748,7 @@
               text: cur.choice ? `${cur.choice} — ${e.target.value}` : e.target.value
             };
             saveState();
+            updateGestureEcho(3, true);
           });
           break;
         }
@@ -5107,7 +5788,28 @@
                 text: filled.length ? `Gracias Señor por: ${filled.join(' · ')}` : ''
               };
               saveState();
+              updateGestureEcho(4, true);
             });
+          });
+          break;
+        }
+
+        // DÍA 5: Mi primer paso valiente hoy
+        case 5: {
+          area.innerHTML = `
+            <div class="letter-parchment" style="background:linear-gradient(135deg, rgba(45,212,191,0.14), rgba(15,118,110,0.22)); border-color:rgba(94,234,212,0.46);">
+              <label class="field-label" for="day5Step">👣 Pequeña acción que daré hoy sin postergarla más:</label>
+              <textarea
+                id="day5Step"
+                class="advent-textarea"
+                placeholder="Ej: Pedir perdón, retomar esa conversación, ordenar mi corazón..."
+              >${escapeHtml(saved.text || '')}</textarea>
+            </div>
+          `;
+          area.querySelector('#day5Step').addEventListener('input', (e) => {
+            appState.responses[5] = { text: e.target.value };
+            saveState();
+            updateGestureEcho(5, true);
           });
           break;
         }
@@ -5171,6 +5873,7 @@
                 text: arr.length ? `Hago espacio renunciando a: ${arr.join(', ')}` : ''
               };
               saveState();
+              updateGestureEcho(6, true);
             });
             wrap.appendChild(btn);
           });
@@ -5193,13 +5896,15 @@
           `;
           const textarea = area.querySelector('#day7Hope');
           textarea.addEventListener('input', () => {
-            appState.responses[7] = { text: textarea.value };
+            appState.responses[7] = { text: textarea.value, interacted: true };
             saveState();
+            updateGestureEcho(7, true);
           });
           area.querySelector('#copyHopeBtn').addEventListener('click', () => {
             const val = textarea.value.trim();
-            appState.responses[7] = { text: val };
+            appState.responses[7] = { text: val, interacted: true };
             saveState();
+            updateGestureEcho(7, true);
             if (copyTextSafely(val)) {
               showToast('✨ Palabra de esperanza copiada. ¡Compártela hoy con alguien!');
             } else {
@@ -5279,6 +5984,11 @@
             toggleBtn.textContent = '⏸ Pausar';
             display.textContent = formatSecs(contemplationSecondsLeft);
 
+            const startedCur = appState.responses[8] || {};
+            appState.responses[8] = { ...startedCur, startedTimer: true };
+            saveState();
+            updateGestureEcho(8, true);
+
             contemplationInterval = setInterval(() => {
               contemplationSecondsLeft--;
               const progress = (120 - contemplationSecondsLeft) / 120;
@@ -5296,6 +6006,7 @@
                   text: cur.text || 'Contemplé en silencio el misterio del pesebre durante 2 minutos.'
                 };
                 saveState();
+                updateGestureEcho(8, true);
               }
             }, 1000);
           });
@@ -5304,6 +6015,7 @@
             const cur = appState.responses[8] || {};
             appState.responses[8] = { ...cur, text: e.target.value };
             saveState();
+            updateGestureEcho(8, true);
           });
           break;
         }
@@ -5323,6 +6035,7 @@
           area.querySelector('#day9Commitment').addEventListener('input', (e) => {
             appState.responses[9] = { text: e.target.value };
             saveState();
+            updateGestureEcho(9, true);
           });
           break;
         }
@@ -5491,6 +6204,7 @@
           if (savedBadge) {
             savedBadge.classList.toggle('visible', val.trim().length > 0);
           }
+          updateQuestionEcho(appState.activeDayNumber, true);
         });
       }
 
